@@ -1,0 +1,16 @@
+{
+  "data_root": "data/LEVIR_CD",
+  "output": "runs/baseline_seed42",
+  "seed": 42,
+  "epochs": 200,
+  "batch_size": 8,
+  "num_workers": 2,
+  "learning_rate": 0.01,
+  "momentum": 0.9,
+  "weight_decay": 0.0005,
+  "amp": true,
+  "augment": true,
+  "imagenet_backbone": true,
+  "model": "base_transformer_pos_s4_dd8",
+  "selection_metric": "change_f1"
+}

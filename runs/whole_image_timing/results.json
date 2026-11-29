@@ -1,0 +1,2478 @@
+{
+  "records": [
+    {
+      "method": "whole_1024_full_checkpoint",
+      "mean_ms": 135.64686953031924,
+      "median_ms": 133.29609998618253,
+      "p90_ms": 147.01610004995018,
+      "std_ms": 8.272849782737545,
+      "scenes": 128
+    },
+    {
+      "method": "whole_1024_original_checkpoint",
+      "mean_ms": 136.98672031296155,
+      "median_ms": 135.2836999867577,
+      "p90_ms": 148.75821000314318,
+      "std_ms": 8.571899800775522,
+      "scenes": 128
+    },
+    {
+      "method": "all_16_crops_batch16",
+      "mean_ms": 106.61417577648535,
+      "median_ms": 106.23194999061525,
+      "p90_ms": 113.0543400067836,
+      "std_ms": 5.199423146860759,
+      "scenes": 128
+    },
+    {
+      "method": "selected_batch_zoom",
+      "mean_ms": 92.99028046871172,
+      "median_ms": 88.12910001142882,
+      "p90_ms": 141.90545001183636,
+      "std_ms": 38.14615437146912,
+      "scenes": 128
+    }
+  ],
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "amp": true,
+  "full_checkpoint_epoch": 3,
+  "full_checkpoint": "runs\\full_image_seed42\\best.pt",
+  "timing_scope": "Warm end-to-end inference: preloaded PIL pair -> normalization/crop preparation -> GPU transfer/model(s)/softmax -> CPU binary mask. Synchronized CUDA, rotated method order, three warmups per method. Excludes ZIP I/O, model loading and all accuracy calculations.",
+  "quality_evaluated": false,
+  "mean_selected_zooms": 8.15625,
+  "peak_allocated_mib": 405.38671875,
+  "per_scene": [
+    {
+      "name": "test_1.png",
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.13574009999865666,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13233839999884367,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10678480000933632,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.056352199986577034,
+        "regions": 2
+      }
+    },
+    {
+      "name": "test_10.png",
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13195450004423037,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10929449996910989,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.1245651000062935,
+        "regions": 12
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.13181160000385717,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_100.png",
+      "all_16_crops_batch16": {
+        "seconds": 0.10186390002490953,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.12599430000409484,
+        "regions": 13
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.12646210001548752,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.1328127000015229,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_101.png",
+      "selected_batch_zoom": {
+        "seconds": 0.11002770002232864,
+        "regions": 12
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.13190290000056848,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.12809259997447953,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10001540003577247,
+        "regions": 16
+      }
+    },
+    {
+      "name": "test_102.png",
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.13259589998051524,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13224110001465306,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10210040002129972,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.11591549997683614,
+        "regions": 11
+      }
+    },
+    {
+      "name": "test_103.png",
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13461619999725372,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.1049189999466762,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.10592919995542616,
+        "regions": 11
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.13085210003191605,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_104.png",
+      "all_16_crops_batch16": {
+        "seconds": 0.10640519997105002,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.08659999998053536,
+        "regions": 4
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.12968249997356907,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13269930001115426,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_105.png",
+      "selected_batch_zoom": {
+        "seconds": 0.09884369996143505,
+        "regions": 11
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.12833580002188683,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13777839997783303,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10876179998740554,
+        "regions": 16
+      }
+    },
+    {
+      "name": "test_106.png",
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.12864429998444393,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13509509997675195,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10302929999306798,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.08468830003403127,
+        "regions": 6
+      }
+    },
+    {
+      "name": "test_107.png",
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13530809996882454,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10752439999487251,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.05892510002013296,
+        "regions": 4
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.12930969998706132,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_108.png",
+      "all_16_crops_batch16": {
+        "seconds": 0.10261820000596344,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.032336900010704994,
+        "regions": 0
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.12674620002508163,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13381570001365617,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_109.png",
+      "selected_batch_zoom": {
+        "seconds": 0.07018669997341931,
+        "regions": 4
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.13648489996558055,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.1341651999973692,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10628000000724569,
+        "regions": 16
+      }
+    },
+    {
+      "name": "test_11.png",
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.13136939995456487,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13690240000141785,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.11270870000589639,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.06568929995410144,
+        "regions": 4
+      }
+    },
+    {
+      "name": "test_110.png",
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.1337299000006169,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.11132569995243102,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.11742349999258295,
+        "regions": 5
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.13789650000398979,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_111.png",
+      "all_16_crops_batch16": {
+        "seconds": 0.11283499997807667,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.11011220002546906,
+        "regions": 10
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.13827130000572652,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.14018989994656295,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_112.png",
+      "selected_batch_zoom": {
+        "seconds": 0.10119650000706315,
+        "regions": 7
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.1342088999808766,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.1312321000150405,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10608900000806898,
+        "regions": 16
+      }
+    },
+    {
+      "name": "test_113.png",
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.13655860000289977,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13805889996001497,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10778899997239932,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.10644399997545406,
+        "regions": 11
+      }
+    },
+    {
+      "name": "test_114.png",
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.1308759999810718,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10827889997744933,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.09535479999613017,
+        "regions": 8
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.13076169998385012,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_115.png",
+      "all_16_crops_batch16": {
+        "seconds": 0.10329060000367463,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.14358199998969212,
+        "regions": 16
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.13689760002307594,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.1369507000199519,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_116.png",
+      "selected_batch_zoom": {
+        "seconds": 0.08337619999656454,
+        "regions": 3
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.13212749996455386,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13136439997470006,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10287300002528355,
+        "regions": 16
+      }
+    },
+    {
+      "name": "test_117.png",
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.13363669998943806,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13735460001043975,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10385279997717589,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.0329197000246495,
+        "regions": 0
+      }
+    },
+    {
+      "name": "test_118.png",
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13206939998781309,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10707309999270365,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.1366203999496065,
+        "regions": 15
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.13446279999334365,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_119.png",
+      "all_16_crops_batch16": {
+        "seconds": 0.12224920000880957,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.1514272000058554,
+        "regions": 16
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.1324972999864258,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13696619996335357,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_12.png",
+      "selected_batch_zoom": {
+        "seconds": 0.14097569999285042,
+        "regions": 16
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.13579099997878075,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13499249995220453,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10618389997398481,
+        "regions": 16
+      }
+    },
+    {
+      "name": "test_120.png",
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.13499260001117364,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13756419997662306,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10472160001518205,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.12049230001866817,
+        "regions": 13
+      }
+    },
+    {
+      "name": "test_121.png",
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13261000002967194,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.1063348000170663,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.06884709995938465,
+        "regions": 2
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.13176160003058612,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_122.png",
+      "all_16_crops_batch16": {
+        "seconds": 0.10940870002377778,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.03688060003332794,
+        "regions": 0
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.1346180000109598,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.1375774000189267,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_123.png",
+      "selected_batch_zoom": {
+        "seconds": 0.053172600048128515,
+        "regions": 1
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.132955499982927,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13555740000447258,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.11339819995919243,
+        "regions": 16
+      }
+    },
+    {
+      "name": "test_124.png",
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.13777170004323125,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.14002079999772832,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10435499995946884,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.05862140003591776,
+        "regions": 3
+      }
+    },
+    {
+      "name": "test_125.png",
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13335339998593554,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10716640000464395,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.03799870004877448,
+        "regions": 0
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.1347988999914378,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_126.png",
+      "all_16_crops_batch16": {
+        "seconds": 0.10779069998534396,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.11937850003596395,
+        "regions": 13
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.13583580002887174,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13654590002261102,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_127.png",
+      "selected_batch_zoom": {
+        "seconds": 0.08006930002011359,
+        "regions": 7
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.13022460002684966,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.12980019999668002,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.1095731999957934,
+        "regions": 16
+      }
+    },
+    {
+      "name": "test_128.png",
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.13075459998799488,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13642220001202077,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10300619999179617,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.03204749996075407,
+        "regions": 0
+      }
+    },
+    {
+      "name": "test_13.png",
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13790110003901646,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10305049997987226,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.14441409998107702,
+        "regions": 16
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.13980519998585805,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_14.png",
+      "all_16_crops_batch16": {
+        "seconds": 0.09940529998857528,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.13967230002162978,
+        "regions": 16
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.13472690002527088,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13672339997719973,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_15.png",
+      "selected_batch_zoom": {
+        "seconds": 0.08556300000054762,
+        "regions": 8
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.13118579995352775,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13377529999706894,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.1041572000249289,
+        "regions": 16
+      }
+    },
+    {
+      "name": "test_16.png",
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.13621880003483966,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.1401731000514701,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10194729996146634,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.09951239998918027,
+        "regions": 10
+      }
+    },
+    {
+      "name": "test_17.png",
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13198790000751615,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10874049999983981,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.08094819996040314,
+        "regions": 7
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.13103099999716505,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_18.png",
+      "all_16_crops_batch16": {
+        "seconds": 0.11168639996321872,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.11864920001244172,
+        "regions": 13
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.1307974000228569,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13836550002451986,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_19.png",
+      "selected_batch_zoom": {
+        "seconds": 0.11574040004052222,
+        "regions": 13
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.13180449994979426,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13342209998518229,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10285809997003525,
+        "regions": 16
+      }
+    },
+    {
+      "name": "test_2.png",
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.13177209999412298,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13379140000324696,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10206509998533875,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.06749789998866618,
+        "regions": 5
+      }
+    },
+    {
+      "name": "test_20.png",
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.14076460001524538,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.1046892000013031,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.15059000003384426,
+        "regions": 16
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.15281389997107908,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_21.png",
+      "all_16_crops_batch16": {
+        "seconds": 0.12111800001002848,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.14960309996968135,
+        "regions": 16
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.13889030000427738,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13541510002687573,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_22.png",
+      "selected_batch_zoom": {
+        "seconds": 0.0986702999798581,
+        "regions": 10
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.14312109997263178,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.14319910004269332,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.1070093999733217,
+        "regions": 16
+      }
+    },
+    {
+      "name": "test_23.png",
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.14888380002230406,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.14966190000995994,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10744160000467673,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.10902249999344349,
+        "regions": 11
+      }
+    },
+    {
+      "name": "test_24.png",
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.1412830000044778,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.11020360002294183,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.1506089000031352,
+        "regions": 16
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.13703819998772815,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_25.png",
+      "all_16_crops_batch16": {
+        "seconds": 0.10497449996182695,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.14447759999893606,
+        "regions": 16
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.14905479998560622,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13970770000014454,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_26.png",
+      "selected_batch_zoom": {
+        "seconds": 0.11239229998318478,
+        "regions": 11
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.14297099999384955,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.1479220999754034,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10859630000777543,
+        "regions": 16
+      }
+    },
+    {
+      "name": "test_27.png",
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.13743320002686232,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.14098890003515407,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.11152699997182935,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.1334521999815479,
+        "regions": 15
+      }
+    },
+    {
+      "name": "test_28.png",
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.1450755000114441,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10701249999692664,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.10580610000761226,
+        "regions": 10
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.1359288000385277,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_29.png",
+      "all_16_crops_batch16": {
+        "seconds": 0.10816860001068562,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.13460459996713325,
+        "regions": 16
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.14286250004079193,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13823959999717772,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_3.png",
+      "selected_batch_zoom": {
+        "seconds": 0.0731668000225909,
+        "regions": 6
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.1461927000200376,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.15578099997946993,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.1080344999791123,
+        "regions": 16
+      }
+    },
+    {
+      "name": "test_30.png",
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.14674939995165914,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13689320004777983,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10977700003422797,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.11469449999276549,
+        "regions": 11
+      }
+    },
+    {
+      "name": "test_31.png",
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.14180490002036095,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10564990004058927,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.14294280001195148,
+        "regions": 16
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.13884780002990738,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_32.png",
+      "all_16_crops_batch16": {
+        "seconds": 0.10083999997004867,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.09658339997986332,
+        "regions": 10
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.13075200002640486,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13605450000613928,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_33.png",
+      "selected_batch_zoom": {
+        "seconds": 0.14131009997799993,
+        "regions": 14
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.14741090004099533,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.14062019996345043,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.11307449999731034,
+        "regions": 16
+      }
+    },
+    {
+      "name": "test_34.png",
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.1497881999821402,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.14050500001758337,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10374940000474453,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.1382408000063151,
+        "regions": 16
+      }
+    },
+    {
+      "name": "test_35.png",
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.16345009999349713,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.11999680002918467,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.15286559995729476,
+        "regions": 16
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.15753769996808842,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_36.png",
+      "all_16_crops_batch16": {
+        "seconds": 0.10262810002313927,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.06988389999605715,
+        "regions": 5
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.14681750000454485,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.1547059000004083,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_37.png",
+      "selected_batch_zoom": {
+        "seconds": 0.1007298999466002,
+        "regions": 7
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.1592271999688819,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.14952590002212673,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.1126267000217922,
+        "regions": 16
+      }
+    },
+    {
+      "name": "test_38.png",
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.13442339998437092,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13481409999076277,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10887289996026084,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.15111029997933656,
+        "regions": 16
+      }
+    },
+    {
+      "name": "test_39.png",
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.14387369999894872,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10761539998929948,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.06629490002524108,
+        "regions": 4
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.1435339999734424,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_4.png",
+      "all_16_crops_batch16": {
+        "seconds": 0.10408749995986,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.0748357999837026,
+        "regions": 5
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.1415370000177063,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.14882800000486895,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_40.png",
+      "selected_batch_zoom": {
+        "seconds": 0.06450899998890236,
+        "regions": 4
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.13407400000141934,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13209499994991347,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.11091819999273866,
+        "regions": 16
+      }
+    },
+    {
+      "name": "test_41.png",
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.13663990003988147,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.1411882999818772,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.1092449999996461,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.14238459995249286,
+        "regions": 14
+      }
+    },
+    {
+      "name": "test_42.png",
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.14724740001838654,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10550830001011491,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.10662029997911304,
+        "regions": 10
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.13988420000532642,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_43.png",
+      "all_16_crops_batch16": {
+        "seconds": 0.11199529998702928,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.08576290000928566,
+        "regions": 7
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.1453800000017509,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.1456274000229314,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_44.png",
+      "selected_batch_zoom": {
+        "seconds": 0.0647284000297077,
+        "regions": 3
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.13504470000043511,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13929339998867363,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.1139112000237219,
+        "regions": 16
+      }
+    },
+    {
+      "name": "test_45.png",
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.14382040000054985,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.1470285999821499,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10668229998555034,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.247503999969922,
+        "regions": 16
+      }
+    },
+    {
+      "name": "test_46.png",
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.14031320001231506,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10793280001962557,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.11450360005255789,
+        "regions": 12
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.13751839997712523,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_47.png",
+      "all_16_crops_batch16": {
+        "seconds": 0.1108634999836795,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.11382609995780513,
+        "regions": 11
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.14627139997901395,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.14978370000608265,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_48.png",
+      "selected_batch_zoom": {
+        "seconds": 0.08730010001454502,
+        "regions": 6
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.1383237999980338,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.14537029998609796,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.11210600001504645,
+        "regions": 16
+      }
+    },
+    {
+      "name": "test_49.png",
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.1588919999776408,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.1748242000467144,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.11656970001058653,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.17778759996872395,
+        "regions": 16
+      }
+    },
+    {
+      "name": "test_5.png",
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.16032570000970736,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.111204499960877,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.07721560000209138,
+        "regions": 5
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.15950140001950786,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_50.png",
+      "all_16_crops_batch16": {
+        "seconds": 0.1215688000083901,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.12308869999833405,
+        "regions": 9
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.15276889997767285,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.15193039999576285,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_51.png",
+      "selected_batch_zoom": {
+        "seconds": 0.07771969999885187,
+        "regions": 3
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.1557833999977447,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.16308239998761564,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.11146809998899698,
+        "regions": 16
+      }
+    },
+    {
+      "name": "test_52.png",
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.14138499996624887,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.14397059998009354,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.11419980000937358,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.06316860002698377,
+        "regions": 4
+      }
+    },
+    {
+      "name": "test_53.png",
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.14993190002860501,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.11310079996474087,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.07753510004840791,
+        "regions": 6
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.15192549995845184,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_54.png",
+      "all_16_crops_batch16": {
+        "seconds": 0.1192404999746941,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.08895810000831261,
+        "regions": 7
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.14684690005378798,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.15120079996995628,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_55.png",
+      "selected_batch_zoom": {
+        "seconds": 0.11926760000642389,
+        "regions": 11
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.14256479998584837,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.1452045999467373,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10998780000954866,
+        "regions": 16
+      }
+    },
+    {
+      "name": "test_56.png",
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.13487170002190396,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13553909998154268,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10207670001545921,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.08461479999823496,
+        "regions": 7
+      }
+    },
+    {
+      "name": "test_57.png",
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.1390523999580182,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.11706370004685596,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.059725900006014854,
+        "regions": 2
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.14222300000255927,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_58.png",
+      "all_16_crops_batch16": {
+        "seconds": 0.11304570001084358,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.06238610000582412,
+        "regions": 3
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.15539750002790242,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.14872830000240356,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_59.png",
+      "selected_batch_zoom": {
+        "seconds": 0.12140140001429245,
+        "regions": 14
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.13224459998309612,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13732159999199212,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10665189998690039,
+        "regions": 16
+      }
+    },
+    {
+      "name": "test_6.png",
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.1402354000019841,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.14757850003661588,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10630509996553883,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.06535839999560267,
+        "regions": 2
+      }
+    },
+    {
+      "name": "test_60.png",
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.14182060002349317,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.11006440001074225,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.050916099979076535,
+        "regions": 0
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.14565879997098818,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_61.png",
+      "all_16_crops_batch16": {
+        "seconds": 0.11220709996996447,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.037674999970477074,
+        "regions": 0
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.1431818000273779,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.1351816999958828,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_62.png",
+      "selected_batch_zoom": {
+        "seconds": 0.06338880001567304,
+        "regions": 4
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.13168280001264066,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13661900005536154,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10662279999814928,
+        "regions": 16
+      }
+    },
+    {
+      "name": "test_63.png",
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.13461929996265098,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13525930000469089,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.1038389999885112,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.05002640001475811,
+        "regions": 0
+      }
+    },
+    {
+      "name": "test_64.png",
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13715819997014478,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10433489998104051,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.028863899991847575,
+        "regions": 0
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.12816570000723004,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_65.png",
+      "all_16_crops_batch16": {
+        "seconds": 0.09935010003391653,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.029418000020086765,
+        "regions": 0
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.12563190003857017,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13003289996413514,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_66.png",
+      "selected_batch_zoom": {
+        "seconds": 0.03597520000766963,
+        "regions": 0
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.1345314999925904,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.1288545000134036,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10160009999526665,
+        "regions": 16
+      }
+    },
+    {
+      "name": "test_67.png",
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.12870369997108355,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.130448299983982,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10119449999183416,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.09200240002246574,
+        "regions": 9
+      }
+    },
+    {
+      "name": "test_68.png",
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13080869999248534,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10095209995051846,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.09607299999333918,
+        "regions": 10
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.1314179000328295,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_69.png",
+      "all_16_crops_batch16": {
+        "seconds": 0.10515099996700883,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.12887070002034307,
+        "regions": 16
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.12916000001132488,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.12905779998982325,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_7.png",
+      "selected_batch_zoom": {
+        "seconds": 0.13452500000130385,
+        "regions": 16
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.12676700000884011,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.1280168000375852,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10167270002420992,
+        "regions": 16
+      }
+    },
+    {
+      "name": "test_70.png",
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.1292212000116706,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13224999996600673,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.0993849000078626,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.1310372999869287,
+        "regions": 16
+      }
+    },
+    {
+      "name": "test_71.png",
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.12951140000950545,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10195640003075823,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.08311990002403036,
+        "regions": 8
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.1269472999847494,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_72.png",
+      "all_16_crops_batch16": {
+        "seconds": 0.09983550000470132,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.12310029997024685,
+        "regions": 15
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.1266055000014603,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.12573060003342107,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_73.png",
+      "selected_batch_zoom": {
+        "seconds": 0.07706149999285117,
+        "regions": 7
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.12807060003979132,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.12675499997567385,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10469110001577064,
+        "regions": 16
+      }
+    },
+    {
+      "name": "test_74.png",
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.1292507000034675,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13453679997473955,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10389510000823066,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.1238955999724567,
+        "regions": 15
+      }
+    },
+    {
+      "name": "test_75.png",
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13094149995595217,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10771010001190007,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.07538300001760945,
+        "regions": 7
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.1272334999521263,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_76.png",
+      "all_16_crops_batch16": {
+        "seconds": 0.10920299997087568,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.0639521999983117,
+        "regions": 5
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.1293310999753885,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13087049999739975,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_77.png",
+      "selected_batch_zoom": {
+        "seconds": 0.13440879998961464,
+        "regions": 16
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.12616420001722872,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.12758720002602786,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.09910250001121312,
+        "regions": 16
+      }
+    },
+    {
+      "name": "test_78.png",
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.12668530002702028,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13144199998350814,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.11757999996189028,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.07461680000415072,
+        "regions": 6
+      }
+    },
+    {
+      "name": "test_79.png",
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.12814869999419898,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10321239999029785,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.06253120000474155,
+        "regions": 4
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.12992409995058551,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_8.png",
+      "all_16_crops_batch16": {
+        "seconds": 0.10099870001431555,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.12297940003918484,
+        "regions": 15
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.12880499998573214,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13077630003681406,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_80.png",
+      "selected_batch_zoom": {
+        "seconds": 0.1417001000372693,
+        "regions": 16
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.1273522000410594,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.12570599996251985,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.09923280001385137,
+        "regions": 16
+      }
+    },
+    {
+      "name": "test_81.png",
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.12736010004300624,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.135411600000225,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.102692200045567,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.060223600012250245,
+        "regions": 3
+      }
+    },
+    {
+      "name": "test_82.png",
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.1277004000148736,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10145699995337054,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.05968100001337007,
+        "regions": 4
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.12823929998558015,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_83.png",
+      "all_16_crops_batch16": {
+        "seconds": 0.10110679996432737,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.06902749999426305,
+        "regions": 6
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.12896380003076047,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.12933870003325865,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_84.png",
+      "selected_batch_zoom": {
+        "seconds": 0.11777660000370815,
+        "regions": 13
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.12603479996323586,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.12751389999175444,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10125379997771233,
+        "regions": 16
+      }
+    },
+    {
+      "name": "test_85.png",
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.12683159997686744,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13291970000136644,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.09953469998436049,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.09969479998108,
+        "regions": 10
+      }
+    },
+    {
+      "name": "test_86.png",
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.12865890003740788,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10341480001807213,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.057337499980349094,
+        "regions": 4
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.12781279999762774,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_87.png",
+      "all_16_crops_batch16": {
+        "seconds": 0.09941050002817065,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.1097165000392124,
+        "regions": 13
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.12550500000361353,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.12839699996402487,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_88.png",
+      "selected_batch_zoom": {
+        "seconds": 0.05370230000698939,
+        "regions": 2
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.12753100000554696,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.1267056000069715,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10312680003698915,
+        "regions": 16
+      }
+    },
+    {
+      "name": "test_89.png",
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.12862329999916255,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.12784040003316477,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10374869999941438,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.061635699996259063,
+        "regions": 5
+      }
+    },
+    {
+      "name": "test_9.png",
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.12947789998725057,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10669349995441735,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.05825110001023859,
+        "regions": 4
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.13059399998746812,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_90.png",
+      "all_16_crops_batch16": {
+        "seconds": 0.10133520001545548,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.02970350004034117,
+        "regions": 0
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.12672609998844564,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.1292140000150539,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_91.png",
+      "selected_batch_zoom": {
+        "seconds": 0.0510874999454245,
+        "regions": 2
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.12841100001242012,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.1334039000212215,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10502230003476143,
+        "regions": 16
+      }
+    },
+    {
+      "name": "test_92.png",
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.13092909997794777,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.12969680002424866,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10118879994843155,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.10727570002200082,
+        "regions": 12
+      }
+    },
+    {
+      "name": "test_93.png",
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.12895270000444725,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.09967929997947067,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.053317699988838285,
+        "regions": 2
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.12769449996994808,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_94.png",
+      "all_16_crops_batch16": {
+        "seconds": 0.10477470001205802,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.06152190000284463,
+        "regions": 4
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.1267202000017278,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.1253924000193365,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_95.png",
+      "selected_batch_zoom": {
+        "seconds": 0.03082310000900179,
+        "regions": 0
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.1309690999914892,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.12819419999141246,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.09952290001092479,
+        "regions": 16
+      }
+    },
+    {
+      "name": "test_96.png",
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.1297768999938853,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.12940610002260655,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.10080859996378422,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.06986230000620708,
+        "regions": 5
+      }
+    },
+    {
+      "name": "test_97.png",
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.12716879998333752,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.11005769995972514,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.0757797000114806,
+        "regions": 7
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.1327871999819763,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_98.png",
+      "all_16_crops_batch16": {
+        "seconds": 0.10601469996618107,
+        "regions": 16
+      },
+      "selected_batch_zoom": {
+        "seconds": 0.031805000035092235,
+        "regions": 0
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.12877060001483187,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.13256100000580773,
+        "regions": 1
+      }
+    },
+    {
+      "name": "test_99.png",
+      "selected_batch_zoom": {
+        "seconds": 0.030767599993851036,
+        "regions": 0
+      },
+      "whole_1024_full_checkpoint": {
+        "seconds": 0.12989310000557452,
+        "regions": 1
+      },
+      "whole_1024_original_checkpoint": {
+        "seconds": 0.12588499998673797,
+        "regions": 1
+      },
+      "all_16_crops_batch16": {
+        "seconds": 0.09883019997505471,
+        "regions": 16
+      }
+    }
+  ]
+}

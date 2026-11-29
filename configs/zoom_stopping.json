@@ -1,0 +1,18 @@
+{
+  "detector_checkpoint": "artifacts/models/bit_best.pt",
+  "initial_router": "runs/adaptive_zoom/best_router.pt",
+  "cache_root": "data/adaptive_zoom",
+  "feedback_root": "data/zoom_feedback",
+  "output": "runs/zoom_stopping",
+  "seed": 42,
+  "epochs": 80,
+  "batch_size": 16,
+  "learning_rate": 0.0003,
+  "weight_decay": 0.01,
+  "maximum_zooms": 16,
+  "minimum_useful_gain": 0.01,
+  "validation_f1_tolerance": 0.005,
+  "utility_auxiliary_weight": 0.2,
+  "validation_visited_counts": [0, 4, 8, 12],
+  "threshold_grid": [0.0, 0.01, 0.02, 0.03, 0.05, 0.075, 0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 1.0]
+}

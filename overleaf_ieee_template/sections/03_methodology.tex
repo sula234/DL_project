@@ -1,0 +1,143 @@
+\section{Methodology}
+\label{sec:method}
+% Draft based on project code and saved experiment records.
+\subsection{Dataset and Problem Formulation}
+In this section, we describe the datasets, model architecture, and overall experimental approach. Both datasets provide two RGB images $I^a,I^b\in\mathbb{R}^{H\times W\times3}$ acquired at two different dates. Our goal is to predict a binary building-change mask $\hat{Y}$. Each dataset also provides a ground-truth mask $Y\in\{0,1\}^{H\times W}$ that identifies actual changed building pixels. The two datasets are described below.
+
+\subsubsection{LEVIR-CD}
+LEVIR-CD~\cite{chen2020stanet} consists of 637 image pairs with $H=W=1024$. Figure~\ref{fig:data} illustrates the inputs and corresponding masks; Table~\ref{tab:data} summarizes the preserved splits.
+
+\begin{figure}[ht]
+\centering
+\begin{tabular}{@{}cc@{}}
+\includegraphics[width=.47\columnwidth]{figures/method_before.png} &
+\includegraphics[width=.47\columnwidth]{figures/method_after.png}\\
+\small (a) Before & \small (b) After\\[3pt]
+\includegraphics[width=.47\columnwidth]{figures/method_ground_truth.png} &
+\includegraphics[width=.47\columnwidth]{figures/method_prediction.png}\\
+\small (c) Ground truth & \small (d) Prediction
+\end{tabular}
+\caption{LEVIR-CD scene \texttt{test\_1.png}: paired inputs, reference answer mask, and the frozen batched-zoom model prediction. Each image is originally $1024\times1024$ pixels. White denotes building change (1); black denotes no change (0). The prediction uses $T=0.909988$ and $\tau=0.25$.}
+\label{fig:data}
+\end{figure}
+
+Each image was divided into 16 subsections of $256\times256$ pixels. The geometry of the before and after images is still preserved; we now simply consider each part separately. It should be noted that, since we defined the train and test splits in advance, all subsections remain in their respective splits, and no data leakage occurs. We also add the following preprocessing steps to the training pipeline: RGB normalization to $[-1,1]$, mask binarization at 128 while retaining existing 0/1 masks, random horizontal/vertical flips, random resizing by a factor of 1--1.2, and Gaussian blur applied to both RGB images.
+
+\begin{table}[t]
+\caption{Dataset splits before and after tiling.}
+\label{tab:data}
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+ & \multicolumn{2}{c}{LEVIR-CD} & \multicolumn{2}{c}{Second dataset}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Split & Scenes & Tiles & Scenes & Tiles\\\midrule
+Train & 445 & 7,120 & \val & \val\\
+Validation & 64 & 1,024 & \val & \val\\
+Test & 128 & 2,048 & \val & \val\\
+Total & 637 & 10,192 & \val & \val\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Second Dataset: [Dataset Name]}
+% COLLEAGUE: Replace the bracketed fields with verified dataset information.
+% Add its BibTeX entry and cite it here. Do not reuse LEVIR-CD counts.
+\noindent\textcolor{black!60}{[Describe the second dataset in approximately 80--120 words: name and source/citation; geographic coverage and acquisition dates; number of aligned image pairs; image dimensions and spatial resolution; target change classes; and the meaning of the reference-mask values. State whether this dataset is used for training, fine-tuning, or external testing. Explain any differences from LEVIR-CD.]}
+
+\medskip
+\noindent\textcolor{black!60}{[Specify train/validation/test counts, how scene-level separation is maintained, tiling or resizing, normalization, mask conversion, and paired augmentations. State which detector and selector checkpoints are used and whether thresholds are recalibrated on this dataset's validation split.]}
+
+\begin{figure}[ht]
+\centering
+% COLLEAGUE: Replace each figpanel with includegraphics using the same
+% example from the second dataset. Ground truth must come from its labels.
+% A model prediction may be inserted only after inference has been run.
+\begin{tabular}{@{}cc@{}}
+\figpanel{.47\columnwidth}{30mm}{Before image} &
+\figpanel{.47\columnwidth}{30mm}{After image}\\
+\small (a) Before & \small (b) After\\[3pt]
+\figpanel{.47\columnwidth}{30mm}{Ground-truth mask\\Reference answer} &
+\figpanel{.47\columnwidth}{30mm}{Predicted mask\\After evaluation}\\
+\small (c) Ground truth & \small (d) Prediction
+\end{tabular}
+\caption{Second dataset: [insert dataset name, scene identifier, and original image dimensions]. [Explain mask classes and colors; state the checkpoint and thresholds used for the prediction.] Panels reserve space for real images and masks.}
+\label{fig:data_second}
+\end{figure}
+
+\subsection{Bitemporal Image Transformer}
+We adopt the well-known BIT implementation, variant \texttt{base\_transformer\_pos\_s4\_dd8}~\cite{chen2022bit}, which has demonstrated reliable performance on this task. A shared ImageNet-pretrained ResNet-18 backbone~\cite{he2016resnet} extracts features. For a $256\times256$ input, the backbone produces $256\times32\times32$ features. To reduce the feature dimensionality and increase the spatial resolution, we upsample and project this initial tensor to $32\times64\times64$. Spatial attention then transforms the features from each date into four semantic tokens of dimension 32. The eight concatenated tokens receive learned positional embeddings. At this point, we obtain feature-enriched semantic tokens that describe the images. These tokens pass through one temporal transformer encoder block. Eight decoder blocks then apply cross-attention from each date's spatial features to its encoded tokens~\cite{vaswani2017attention}. Absolute feature differences are converted into logits, followed by a final softmax to obtain probabilities.
+
+The training hyperparameters are presented in Table~\ref{tab:training}.
+
+\begin{table}[t]
+\caption{Detector and final selector training settings.}
+\label{tab:training}
+\centering\small
+\begin{tabular}{lcc}\toprule
+Setting & Detector & Selector\\\midrule
+Optimizer & SGD & AdamW\\
+Initial learning rate & $10^{-2}$ & $3\times10^{-4}$\\
+Weight decay & $5\times10^{-4}$ & $10^{-2}$\\
+Schedule & Linear & Cosine\\
+Batch size & 8 tiles & 16 scenes\\
+Completed epochs & 57 & 80\\
+Selected epoch & 28 & 61\\
+Training loss & Cross-entropy & BCE + $0.2$ Huber\\
+Random seed & 42 & 42\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\begingroup
+\newcommand{\pipelinestage}[4]{%
+  \parbox[c]{#1}{\centering
+    \small\textbf{#2}\par\vspace{3pt}%
+    \parbox[c][28mm][c]{\linewidth}{\centering #3}\par\vspace{3pt}%
+    \footnotesize #4}}
+\pipelinestage{.40\textwidth}{Coarse BIT prediction}{%
+  \includegraphics[height=21mm]{figures/method_before.png}\hspace{2pt}%
+  \includegraphics[height=21mm]{figures/method_after.png}%
+  \raisebox{9mm}{\(\to\)}%
+  \includegraphics[height=21mm]{figures/pipeline_coarse_probability.png}%
+}{Before + after \(\to\) coarse map at $256\times256$}%
+\hfill\(\rightarrow\)\hfill
+\pipelinestage{.17\textwidth}{Tile selection}{%
+  \includegraphics[height=28mm]{figures/pipeline_selected.png}}{$4\times4$ grid}%
+\hfill\(\rightarrow\)\hfill
+\pipelinestage{.17\textwidth}{Fine BIT}{%
+  \includegraphics[height=28mm]{figures/pipeline_crop.png}}{One batch of crops}%
+\hfill\(\rightarrow\)\hfill
+\pipelinestage{.17\textwidth}{Mask assembly}{%
+  \includegraphics[height=28mm]{figures/method_prediction.png}}{$1024\times1024$ output}
+\endgroup
+\caption{Batched-zoom pipeline on LEVIR-CD scene \texttt{test\_1.png}. BIT uses both images to produce the coarse change probability map, shown upsampled with contrast stretched for visibility. Yellow outlines mark the selected tiles. Their fine predictions replace the corresponding overview regions to form the final mask.}
+\label{fig:pipeline}
+\end{figure*}
+
+\subsection{Overview and Utility Selector}
+As shown in Fig.~\ref{fig:pipeline}, complete images are resized bicubically to $256\times256$ and processed by the frozen detector to obtain overview probability $P_o$. Candidates form a fixed $4\times4$ grid in the original scene. A native crop and an overview have equal tensor dimensions, but cover one sixteenth and the entirety of the scene, respectively. The selector chooses grid cells rather than arbitrary boxes.
+
+The selector contains 48,130 parameters. Four stride-two $3\times3$ convolution blocks use 16, 32, 48, and 64 channels, each followed by four-group GroupNorm~\cite{wu2018groupnorm} and GELU. Adaptive average pooling produces a $4\times4$ grid; a two-channel $1\times1$ head predicts a usefulness logit $z_i$ and auxiliary standardized gain per tile. Its ten input channels comprise the two RGB images (six channels), overview probability, overview entropy, current probability, and visit map (one channel each). Entropy is $-p\log p-(1-p)\log(1-p)$, with probabilities clamped for numerical stability.
+
+During training, random subsets of zero to fifteen tiles are marked visited. Their current-state regions contain cached fine probabilities averaged down by a factor of four; unvisited regions retain overview probabilities. Feedback consists of detector predictions. At one-pass inference, the current map equals $P_o$ and the visit map is zero. Fine feedback is unavailable before selection.
+
+\subsection{Utility Supervision}
+Supervision measures whether replacing a coarse tile with a fine prediction improves a confusion-count proxy. Let $\Delta TP_i$ and $\Delta FP_i$ denote fine minus coarse true-positive and false-positive counts against the training mask, using a pixel threshold of 0.5. Define
+\begin{equation}
+g_i=\frac{100}{256^2}\left[(2-r)\Delta TP_i-r\Delta FP_i\right],
+\label{eq:utility}
+\end{equation}
+where $r=0.0807063$ is aggregate training overview F1. The usefulness label is $u_i=\mathbb{1}[g_i>0.01]$. This rewards recovered positives and penalizes additional false positives. It is a linearized utility proxy, rather than an exact finite change in global F1. Ground truth constructs supervision and is unnecessary at inference.
+
+The loss combines usefulness binary cross-entropy with $0.2$ times smooth-L1 loss for gain standardized by its training mean and standard deviation. Both terms include only unvisited tiles. Inputs, targets, and availability masks receive matching right-angle rotations and horizontal flips. Gradients are clipped to norm 1. Initialization uses an earlier eight-channel gain router trained for 80 epochs, with epoch 53 selected by mean validation F1 at budgets 2, 4, and 8. The final ten-channel selector then trains for 80 epochs; minimum validation usefulness BCE over replay states with 0, 4, 8, and 12 visited tiles selects epoch 61.
+
+\subsection{Batched Inspection and Calibration}
+Temperature scaling~\cite{guo2017calibration} minimizes usefulness BCE on validation scenes in the initial unvisited state, without selector retraining. The selection rule is
+\begin{equation}
+p_i=\sigma(z_i/T),\qquad
+\mathcal{S}=\{i\in\{1,\ldots,16\}:p_i\geq\tau\}.
+\label{eq:selection}
+\end{equation}
+Validation chooses the threshold minimizing mean inspected tiles while keeping aggregate change F1 within 0.005 of the all-tile baseline, breaking ties by higher F1. The frozen policy uses $T=0.909988$ and $\tau=0.25$.
+
+All $K=|\mathcal{S}|$ selected crop pairs are processed in one GPU batch; $K=0$ skips fine processing. The overview probability is bilinearly enlarged to $1024\times1024$, and selected regions receive fine probabilities. Binarization at $p>0.5$ produces the mask; the implementation equivalently thresholds before replacing disjoint regions. The pixel-change threshold differs from usefulness threshold $\tau$. Calibration and policy selection use validation data; the frozen policy is subsequently evaluated on test scenes.

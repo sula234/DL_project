@@ -1,0 +1,45 @@
+PROJECT EVIDENCE MAP (paths are relative to the ORIGINAL project root)
+These files are not required by LaTeX and are not copied into this template.
+
+reports/main/REPORT_RU.md
+  Consolidated architecture, data preparation, training protocol, scored
+  quality experiment, and limitations. Its latency values belong to the
+  earlier scored benchmark, not the later whole-frame timing experiment.
+
+reports/main/assets/
+  Existing architecture and test-example assets to inspect before reuse.
+  Prefer drawing a paper-specific vector pipeline and making legible figures.
+
+runs/zoom_batch_stopping/test_results.json
+  Scored comparison of all-tile and batched-zoom masks; aggregate confusion
+  counts and quality metrics. Inspect actual keys before transcribing.
+
+runs/zoom_batch_stopping/policy.json
+  Validation-only threshold and temperature; checkpoint provenance;
+  one selector call followed by one variable-size batch of selected crops.
+
+runs/whole_image_timing/results.json
+  Later timing-only comparison on all test scenes: whole-frame inference
+  with original weights, all 16 crops in a single batch, selected batched
+  zoom, and whole-frame inference with the partially trained checkpoint.
+  Use mean_ms, median_ms, p90_ms from records. quality_evaluated is false.
+
+scripts/benchmark_whole_image.py
+  Definition of the timing scope, warm-ups, CUDA synchronization, rotated
+  method order, and exclusion of disk reads and quality calculations.
+
+runs/full_image_seed42/status.json
+  Stopped whole-image training; do not treat its checkpoint as converged.
+
+cd_project/model.py; third_party/BIT_CD/models/
+  Detector construction and BIT implementation inherited from the authors.
+
+cd_project/zoom_stop.py; cd_project/zoom_batch.py
+  Selector architecture and final one-pass batched inference.
+
+configs/zoom_stopping.json; runs/zoom_stopping/experiment.json
+  Selector training settings and provenance. Sequential training/evaluation
+  states must be distinguished from final one-pass deployment.
+
+Citation source links are stored in references.bib. Bibliographic metadata
+was checked against primary publisher, proceedings, author, or arXiv pages.

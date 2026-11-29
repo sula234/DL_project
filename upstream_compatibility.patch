@@ -1,0 +1,37 @@
+diff --git a/models/networks.py b/models/networks.py
+index 558f413..eacfde9 100644
+--- a/models/networks.py
++++ b/models/networks.py
+@@ -263,7 +263,7 @@ class BASE_Transformer(ResNet):
+         mlp_dim = 2*dim
+ 
+         self.with_pos = with_pos
+-        if with_pos is 'learned':
++        if with_pos == 'learned':
+             self.pos_embedding = nn.Parameter(torch.randn(1, self.token_len*2, 32))
+         decoder_pos_size = 256//4
+         self.with_decoder_pos = with_decoder_pos
+@@ -294,9 +294,9 @@ class BASE_Transformer(ResNet):
+ 
+     def _forward_reshape_tokens(self, x):
+         # b,c,h,w = x.shape
+-        if self.pool_mode is 'max':
++        if self.pool_mode == 'max':
+             x = F.adaptive_max_pool2d(x, [self.pooling_size, self.pooling_size])
+-        elif self.pool_mode is 'ave':
++        elif self.pool_mode == 'ave':
+             x = F.adaptive_avg_pool2d(x, [self.pooling_size, self.pooling_size])
+         else:
+             x = x
+diff --git a/models/resnet.py b/models/resnet.py
+index 62f1c13..892c7f9 100644
+--- a/models/resnet.py
++++ b/models/resnet.py
+@@ -1,6 +1,6 @@
+ import torch
+ import torch.nn as nn
+-from torchvision.models.utils import load_state_dict_from_url
++from torch.hub import load_state_dict_from_url
+ 
+ 
+ __all__ = ['ResNet', 'resnet18', 'resnet34', 'resnet50', 'resnet101',

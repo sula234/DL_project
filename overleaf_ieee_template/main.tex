@@ -1,0 +1,63 @@
+% Overleaf: main document = main.tex; compiler = pdfLaTeX.
+% Empty template. Layout reference: CL_fuzzy/paper/main.tex.
+% Replace each draftpara block with your own prose.
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\newcommand{\val}{\textcolor{black!55}{\textemdash}}
+\newcount\draftline
+% Light rules reserve the intended paragraph length. Details: WRITING_GUIDE.txt.
+\newcommand{\draftpara}[2]{%
+  \par\noindent{\color{black!60}#2}\par
+  \begingroup\draftline=#1\relax
+  \loop\ifnum\draftline>0
+    \noindent{\color{black!17}%
+    \ifnum\draftline=1\rule{.65\linewidth}{.18pt}%
+    \else\rule{\linewidth}{.18pt}\fi}\par
+    \advance\draftline by -1
+  \repeat\endgroup}
+\newcommand{\figpanel}[3]{%
+  \begingroup\setlength{\fboxsep}{4pt}\color{black!25}%
+  \fbox{\parbox[c][#2][c]{\dimexpr#1-2\fboxsep-2\fboxrule\relax}{%
+    \centering\normalcolor\small\textcolor{black!55}{#3}}}\endgroup}
+\hypersetup{pdftitle={Learned Batched Region Selection for Building Change Detection},
+pdfauthor={Sultan Kasenov and Ramazan Duisenbek}}
+
+\begin{document}
+\title{Learned Batched Region Selection for\\
+Efficient Building Change Detection}
+\author{\IEEEauthorblockN{Sultan Kasenov \quad Ramazan Duisenbek}
+\IEEEauthorblockA{School of Computing and Artificial Intelligence\\
+Nazarbayev University\\
+{[Author email addresses]}}}
+\maketitle
+
+\begin{abstract}
+\draftpara{11}{[Abstract: problem, approach, dataset, principal result,
+and limitation; approximately 150 words.]}
+\end{abstract}
+\begin{IEEEkeywords}
+remote sensing, change detection, adaptive computation, region selection,
+bitemporal image transformer
+\end{IEEEkeywords}
+
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_methodology}
+\input{sections/04_results_analysis}
+\input{sections/05_discussion}
+\input{sections/06_conclusion}
+
+% Optional acknowledgments: uncomment only when applicable.
+% \section*{Acknowledgment}
+% [Supervisor, course, funding, or computing support.]
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

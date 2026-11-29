@@ -1,0 +1,59 @@
+{
+  "config": {
+    "detector_checkpoint": "reports/final_baseline/best.pt",
+    "initial_router": "runs/adaptive_zoom/best_router.pt",
+    "cache_root": "data/adaptive_zoom",
+    "feedback_root": "data/zoom_feedback",
+    "output": "runs/zoom_stopping",
+    "seed": 42,
+    "epochs": 80,
+    "batch_size": 16,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.01,
+    "maximum_zooms": 16,
+    "minimum_useful_gain": 0.01,
+    "validation_f1_tolerance": 0.005,
+    "utility_auxiliary_weight": 0.2,
+    "validation_visited_counts": [
+      0,
+      4,
+      8,
+      12
+    ],
+    "threshold_grid": [
+      0.0,
+      0.01,
+      0.02,
+      0.03,
+      0.05,
+      0.075,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      0.95,
+      1.0
+    ]
+  },
+  "feedback_provenance": {
+    "detector_sha256": "f59984c7945f0a0a48f0db7384bc1fda98dc249564b307477fe0bb2a8bed8f59",
+    "source": "predicted fine change probability, average pooled by 4; float16",
+    "ground_truth_feedback": false
+  },
+  "previous_router_sha256": "af449a87477e0cda3c4e4adcad04c9895eabf7906be7ac6e1ee8cbf908baf2a0",
+  "reference_f1": 0.08070630000522833,
+  "target_mean": 7.281688690185547,
+  "target_std": 13.887164115905762,
+  "training_useful_fraction": 0.4036516845226288,
+  "parameters": 48130,
+  "train_scenes": 445,
+  "validation_scenes": 64,
+  "test_used": false
+}

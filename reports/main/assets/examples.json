@@ -1,0 +1,47 @@
+{
+  "selection": "first three sorted original test scenes",
+  "examples": [
+    {
+      "name": "test_1.png",
+      "selected_regions": [
+        3,
+        7
+      ]
+    },
+    {
+      "name": "test_10.png",
+      "selected_regions": [
+        15,
+        9,
+        13,
+        12,
+        14,
+        10,
+        8,
+        11,
+        5,
+        4,
+        1,
+        2
+      ]
+    },
+    {
+      "name": "test_100.png",
+      "selected_regions": [
+        14,
+        10,
+        7,
+        13,
+        11,
+        15,
+        3,
+        6,
+        0,
+        9,
+        2,
+        1,
+        5
+      ]
+    }
+  ]
+}

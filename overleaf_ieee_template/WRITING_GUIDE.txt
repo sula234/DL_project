@@ -1,0 +1,299 @@
+DETAILED WRITING NOTES
+These notes do not appear in the PDF. Replace each draftpara block with your own paragraphs.
+
+01_introduction.tex
+\section{Introduction and Motivation}
+\label{sec:introduction}
+\subsection{Application and Motivation}
+\fillin{Introduce building change detection from co-registered image pairs.
+Explain the practical motivation and the need for accurate masks with low
+latency. Use the dataset paper for the task context.}
+Suggested citation: \cite{chen2020stanet}.
+
+\subsection{Problem and Research Gap}
+\fillin{Explain the difference between a low-resolution overview of the entire
+scene and native-resolution local crops. Motivate deciding where detailed
+processing is worthwhile. Acknowledge that selective zoom already exists in
+prior work; identify the narrower question addressed by this project.}
+Suggested citations: \cite{uzkent2020patchdrop,cheng2020cascadepsp}.
+
+\subsection{Research Questions}
+\begin{enumerate}
+\item \fillin{RQ1: Can learned tile selection reduce measured inference
+latency while keeping change-class F1 close to the all-tile baseline?}
+\item \fillin{RQ2: How do selection threshold and the number of selected tiles
+affect accuracy, latency, and the variability between scenes?}
+\item \fillin{RQ3: How does batched zoom compare with one whole-frame pass
+and with processing all tiles in one batch?}
+\end{enumerate}
+
+\subsection{Contributions}
+\fillin{List two or three precise contributions supported by your experiments:
+utility-supervised routing; one-pass, variable-size batched inspection; and an
+accuracy--latency evaluation. Distinguish the project implementation from the
+existing BIT detector. Do not claim that adaptive zoom itself is new.}
+
+
+02_related_work.tex
+\section{Related Work}
+\label{sec:related}
+\subsection{Change Detection Networks}
+\fillin{Compare Siamese convolutional change detection, spatial--temporal
+attention, BIT, and ChangeFormer. Explain what is shared between temporal
+branches, how temporal features interact, and why BIT is your baseline.
+Write a synthesis rather than one isolated summary per paper.}
+Suggested citations:
+\cite{daudt2018siamese,chen2020stanet,chen2022bit,bandara2022changeformer}.
+
+\subsection{Adaptive Computation and Selective Refinement}
+\fillin{Discuss PatchDrop as prior work on deciding when and where to inspect
+high-resolution patches; PointRend for adaptive point refinement; CascadePSP
+for global/local segmentation refinement; and DynamicViT for token selection.
+Compare their task, selection unit, training signal, and inference execution
+with your fixed-grid supervised change-detection selector. These methods are
+related work unless you actually run them as experimental baselines.}
+Suggested citations:
+\cite{uzkent2020patchdrop,kirillov2020pointrend,cheng2020cascadepsp,rao2021dynamicvit}.
+
+\subsection{Architectural Components and Calibration}
+\fillin{Briefly connect the residual backbone, transformer attention,
+GroupNorm in the selector, and validation temperature scaling to their
+original sources. These are inherited components, not project innovations.}
+Suggested citations:
+\cite{he2016resnet,vaswani2017attention,wu2018groupnorm,guo2017calibration}.
+
+\subsection{Positioning of This Project}
+\fillin{State the specific contribution as an empirical study of
+utility-supervised, one-pass region selection for BIT-based building change
+detection. Contrast the selection target with change probability and entropy.
+Explain the actual difference from PatchDrop without claiming an exhaustive
+literature search or first-ever novelty.}
+
+
+03_methodology.tex
+\section{Methodology}
+\label{sec:method}
+\subsection{Task and Notation}
+\fillin{Define the before/after RGB images, binary ground-truth mask, detector,
+overview probabilities, tile index, selector logit, and output mask. State
+which resolution each quantity uses.}
+% Example notation to adapt:
+% I^a,I^b in R^{H x W x 3}; Y in {0,1}^{H x W}; detector D_theta;
+% overview P_o; selector logit z_i; selected tile set S.
+
+\subsection{Dataset and Preprocessing}
+\fillin{Describe LEVIR-CD and its building-change labels. Fill Table~\ref{tab:data}
+from the preparation manifest. Explain paired normalization/augmentation,
+mask binarization, and how scene-level splits are preserved when tiling.
+Do not interpret scene-level splitting as proof of geographic independence.}
+Dataset citation: \cite{chen2020stanet}.
+\begin{table}[t]
+\caption{Dataset split. Replace every TBD with a verified count.}
+\label{tab:data}
+\centering\small
+\begin{tabular}{lrr}
+\toprule
+Split & Original pairs & Training-size tile pairs\\
+\midrule
+Train & \val & \val\\
+Validation & \val & \val\\
+Test & \val & \val\\
+Total & \val & \val\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Baseline Detector}
+\fillin{Describe the implemented BIT variant: shared ResNet-18 feature
+extraction, semantic tokenization, temporal transformer encoder, decoder
+cross-attention, feature differencing, and binary segmentation head.
+Specify tensor dimensions and distinguish spatial features from tokens.
+State the checkpoint selection rule and which weights are frozen for routing.}
+Component citations: \cite{chen2022bit,he2016resnet,vaswani2017attention}.
+
+\subsection{Overview and Candidate Regions}
+\fillin{Explain reducing the entire image pair to the overview size and
+forming a fixed 4-by-4 grid of native-resolution crops. State explicitly that
+the selector does not predict arbitrary boxes or a free-form zoom mask.
+Explain the scale difference between an overview and a crop of equal tensor
+size.}
+
+\subsection{Selector Inputs and Architecture}
+\fillin{Describe the compact CNN and its parameter count. Explain all ten
+input channels: two RGB images, overview probability, entropy, current
+probability, and visit map. In final one-pass inference the current map equals
+the overview and the visit map is zero. Explain the probability head and
+auxiliary gain head. Do not call this input three image pairs.}
+Normalization citation: \cite{wu2018groupnorm}.
+
+\subsection{Utility Supervision and Training Objective}
+\fillin{Define tile utility from the difference between coarse and fine
+predictions against training masks. Give the implemented utility equation,
+define every term, and state the useful/not-useful label rule. Describe BCE
+plus the weighted Huber auxiliary loss. Explain that true utility and ground
+truth are unavailable at inference.}
+% Implemented expression to verify and typeset in your own explanation:
+% g_i = 100 [(2-r) DeltaTP_i - r DeltaFP_i] / 65536,
+% r = aggregate TRAIN overview F1; useful label = 1[g_i > 0.01].
+% Do not call this proxy an exact finite change in global F1.
+
+\subsection{One-Pass Selection and Batched Inference}
+\fillin{Define the calibrated usefulness probability and threshold rule.
+Explain selecting zero to sixteen tiles simultaneously, processing selected
+crops in one GPU batch, and replacing selected overview regions with fine
+predictions. Distinguish the tile-selection threshold from the pixel-change
+threshold. Explain validation-only temperature and threshold selection.}
+Calibration citation: \cite{guo2017calibration}.
+% Suggested equations, if consistent with your final code:
+% p_i = sigmoid(z_i/T), S = {i : p_i >= tau}, K = |S|.
+
+\begin{figure}[t]
+\centering
+\figplaceholder{30mm}{Insert pipeline: image pair $\rightarrow$ overview
+$\rightarrow$ selector $\rightarrow$ selected native crops in one batch
+$\rightarrow$ merged mask.}
+\caption{\textcolor{blue!65!black}{[WRITE: Describe the full pipeline,
+resolutions, and which modules share frozen weights.]}}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Implementation and Reproducibility}
+\fillin{Report optimizer, learning-rate schedule, batch sizes, augmentations,
+epochs actually completed, chosen checkpoints, random seed, GPU, framework,
+precision, and threshold-selection objective. Separate detector training,
+selector training, and inference calibration.}
+
+
+04_results_analysis.tex
+\section{Results and Analysis}
+\label{sec:results}
+\subsection{Evaluation Protocol and Metrics}
+\fillin{State test scene count and whether metrics aggregate pixel confusion
+counts over the full test set. Define precision, recall, F1, and IoU for the
+change class; state that these are pixel metrics rather than building-instance
+metrics. Define the latency scope, GPU synchronization, warm-up, scene order,
+and excluded operations. Identify each benchmark run explicitly.}
+% Optional metric equations:
+% F1 = 2TP/(2TP+FP+FN); IoU = TP/(TP+FP+FN).
+
+\subsection{Change Detection Quality}
+\fillin{Fill Table~\ref{tab:quality} using one consistent scored evaluation.
+Quantify F1/IoU differences in percentage points. Explain the precision/recall
+trade-off. Do not insert quality numbers for whole-frame inference from a
+timing-only run. Use N/E for not evaluated, and reserve TBD for unfinished
+writing.}
+\begin{table}[t]
+\caption{Test quality. All entries are placeholders, not measured results.}
+\label{tab:quality}
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+Method & P (\%) & R (\%) & F1 (\%) & IoU (\%)\\
+\midrule
+All 16 tiles & \val & \val & \val & \val\\
+Batched zoom & \val & \val & \val & \val\\
+Whole frame & \val & \val & \val & \val\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Inference Latency}
+\fillin{Fill Table~\ref{tab:latency} from the synchronized whole-image timing
+experiment. Distinguish the original crop-trained checkpoint from the
+partially trained whole-frame checkpoint. Use original detector weights for
+the controlled whole-frame/all-tile/zoom comparison. Report mean, median, and
+90th-percentile latency, and state the average selected tile count.}
+\begin{table}[t]
+\caption{Latency per original image pair under one timing protocol.}
+\label{tab:latency}
+\centering\scriptsize
+\begin{tabularx}{\columnwidth}{@{}Xrrr@{}}
+\toprule
+Method & Mean (ms) & Median (ms) & P90 (ms)\\
+\midrule
+Whole frame, original weights & \val & \val & \val\\
+All 16 tiles, one batch & \val & \val & \val\\
+Batched zoom & \val & \val & \val\\
+Whole frame, partial training & \val & \val & \val\\
+\bottomrule
+\end{tabularx}
+\end{table}
+\fillin{Calculate speed-up and latency reduction with an explicit reference.
+Discuss that equal pixel counts do not imply equal latency for different
+tensor shapes. Do not assert a specific GPU bottleneck without profiling.
+Do not infer accuracy from execution time.}
+
+\subsection{Selection Behavior and Trade-Offs}
+\fillin{Describe the tile-count distribution, including zero-tile and
+all-tile scenes. If threshold sweeps are available, plot F1 against mean
+latency or inspected tiles using validation for policy selection. Discuss
+the spread of latency as well as its mean.}
+\begin{figure}[t]
+\centering
+\figplaceholder{27mm}{Insert measured threshold trade-off or histogram of
+selected tile counts. Do not invent missing data points.}
+\caption{\textcolor{blue!65!black}{[WRITE: Dataset split, checkpoint,
+threshold settings, and the interpretation of the plotted quantities.]}}
+\label{fig:tradeoff}
+\end{figure}
+
+\subsection{Qualitative Examples and Failure Cases}
+\fillin{Use a documented, reproducible scene-selection rule. Show before,
+after, ground truth, predicted change mask, and selected tiles. Discuss both
+successful and missed changes. Explain that the routing mask marks inspected
+regions, not the final building-change segmentation.}
+\begin{figure}[t]
+\centering
+\figplaceholder{28mm}{Insert actual test examples, including a failure case;
+identify scene names and explain the mask/overlay legend.}
+\caption{\textcolor{blue!65!black}{[WRITE: Describe the scenes and visible
+failure modes without treating selected examples as aggregate evidence.]}}
+\label{fig:examples}
+\end{figure}
+
+\subsection{Ablations, If Performed}
+\fillin{Include only completed controlled experiments. Candidates: overview
+only; entropy-based or random selection at matched budgets; usefulness versus
+change-probability selection; sequential versus batched execution; input-channel
+ablation. If these were not run, remove this subsection and identify them as
+future work. Do not describe related-work papers as evaluated baselines.}
+
+
+05_discussion.tex
+\section{Discussion}
+\label{sec:discussion}
+\subsection{Answers to the Research Questions}
+\fillin{Answer each research question using the corresponding table or
+figure. Explain when overview processing is sufficient, when native detail
+helps, and why fewer inspected tiles need not yield proportionally lower
+latency. Separate measured findings from hypotheses.}
+
+\subsection{Contribution in Context}
+\fillin{Compare your supervised fixed-grid selector and batched execution
+with adaptive zoom and local-refinement precedents. Explain what the project
+adds at term-project scale and which elements it inherits.}
+Relevant comparison citations:
+\cite{uzkent2020patchdrop,kirillov2020pointrend,cheng2020cascadepsp}.
+
+\subsection{Limitations and Threats to Validity}
+\fillin{Discuss one dataset and one seed; fixed tile boundaries; possible
+loss of small changes in the overview; threshold and hardware dependence;
+training/inference differences in selector state channels; lack of geographic
+generalization evidence; and absence of whole-frame quality evaluation if
+only its speed was measured. A partially trained checkpoint is not a
+converged whole-frame accuracy baseline. Disclose prior benchmark exposure.}
+
+\subsection{Future Work}
+\fillin{Choose two or three testable next steps: matched-budget heuristic
+baselines, multiple seeds, external dataset evaluation, direct training on
+initial selector states, or learned region shapes. State how each would be
+evaluated; do not present it as an implemented feature.}
+
+
+06_conclusion.tex
+\section{Conclusion}
+\label{sec:conclusion}
+\fillin{Write one concise paragraph: restate the question, summarize the
+implemented detector/selector pipeline, report the verified quality--latency
+trade-off, and end with the main limitation or next experiment. Do not add
+new results or claim state-of-the-art performance.}

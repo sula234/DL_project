@@ -1,0 +1,52 @@
+\section{Results and Analysis}
+\label{sec:results}
+% Target: 650--850 words; fill only completed experiments.
+\subsection{Evaluation Protocol}
+\draftpara{10}{[Define aggregate pixel metrics, held-out scenes, hardware, precision, warm-up, CUDA synchronization, and the timed processing scope. Keep scored and later timing-only experiments distinct.]}
+
+\begin{figure*}[t]
+\centering
+\figpanel{.485\textwidth}{40mm}{(a) Quality versus inspection budget\\{[Measured data only]}}\hfill
+\figpanel{.485\textwidth}{40mm}{(b) Latency and tile-selection behavior\\{[Measured data only]}}
+\caption{Accuracy and computation. [Insert measured plots; specify split, checkpoint, threshold policy, latency units, and uncertainty.] Replace a panel with qualitative masks if no threshold sweep is available.}
+\label{fig:results}
+\end{figure*}
+
+\begin{table}[t]
+\caption{Change-class test quality. [Fill evaluated entries only.] N/E denotes a measurement that was not performed.}
+\label{tab:quality}
+\centering\small
+\begin{tabular}{lrrrr}\toprule
+Method & P (\%) & R (\%) & F1 (\%) & IoU (\%)\\\midrule
+All tiles & \val & \val & \val & \val\\
+Batched zoom & \val & \val & \val & \val\\
+Whole frame & N/E & N/E & N/E & N/E\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Accuracy and Error Analysis}
+\draftpara{11}{[Interpret Table~\ref{tab:quality}: precision/recall balance, F1 and IoU differences in percentage points, and the practical meaning of the accuracy loss.]}
+
+\draftpara{9}{[Describe reproducibly selected test examples and failure cases: small changes, boundaries, false positives, and skipped regions. Distinguish the change mask from the inspection overlay.]}
+
+\subsection{Measured Inference Latency}
+\begin{table}[t]
+\caption{Latency per original pair under one timing protocol. Original weights provide the controlled comparison.}
+\label{tab:latency}
+\centering\small
+\begin{tabularx}{\columnwidth}{@{}Xrrr@{}}\toprule
+Method & Mean (ms) & Median & P90\\\midrule
+Whole frame, original weights & \val & \val & \val\\
+All tiles, one batch & \val & \val & \val\\
+Batched zoom & \val & \val & \val\\
+Whole frame, partial training & \val & \val & \val\\\bottomrule
+\end{tabularx}
+\end{table}
+\draftpara{11}{[Interpret Table~\ref{tab:latency}: speed-up with an explicit reference; batch shape, overview/selector overhead, and why tile counts do not directly predict elapsed time.]}
+
+\draftpara{9}{[Compare mean, median, and tail latency. Explain why partial whole-frame training supports timing measurement but does not establish converged whole-frame quality.]}
+
+\subsection{Selection Behavior}
+\draftpara{11}{[Use Fig.~\ref{fig:results} to discuss variable inspection budgets, zero/all-tile cases, and the relation between threshold and measured accuracy--latency trade-off.]}
+
+\draftpara{9}{[Summarize completed controlled comparisons. If heuristic, channel, or sequential/batched ablations were not run, identify the gap in Discussion rather than inventing an ablation table.]}

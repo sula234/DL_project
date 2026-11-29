@@ -1,0 +1,10 @@
+--extra-index-url https://download.pytorch.org/whl/cu121
+torch==2.5.1+cu121
+torchvision==0.20.1+cu121
+numpy==1.26.4
+Pillow==10.4.0
+einops==0.8.0
+matplotlib==3.9.2
+gdown==5.2.0
+pytest==8.3.3
+opencv-python-headless==4.10.0.84

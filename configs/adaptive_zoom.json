@@ -1,0 +1,20 @@
+{
+  "checkpoint": "artifacts/models/bit_best.pt",
+  "cache_root": "data/adaptive_zoom",
+  "output": "runs/adaptive_zoom",
+  "overview_size": 256,
+  "scene_size": 1024,
+  "tile_size": 256,
+  "fine_batch_size": 8,
+  "budgets": [0, 1, 2, 4, 8, 16],
+  "selection_budgets": [2, 4, 8],
+  "router_epochs": 80,
+  "router_batch_size": 16,
+  "router_learning_rate": 0.0003,
+  "router_weight_decay": 0.01,
+  "seed": 42,
+  "random_repeats": 10,
+  "utility": "training-coarse-F1 linearized marginal gain",
+  "selection": "mean full-validation F1 at budgets 2, 4, 8",
+  "cache_version": 1
+}

@@ -1,0 +1,40 @@
+{
+  "test_scenes": 128,
+  "seed": 42,
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "accuracy_matches_frozen_results_exactly": true,
+  "records": [
+    {
+      "method": "full_batch16",
+      "precision": 0.9248744379558129,
+      "recall": 0.8473973455422555,
+      "f1": 0.8844423874274197,
+      "iou": 0.7928253793973157,
+      "tn": 126909690,
+      "fp": 470634,
+      "fn": 1043406,
+      "tp": 5793998,
+      "mean_ms": 104.60058907119674,
+      "median_ms": 104.03879988007247,
+      "p90_ms": 108.02234001457691
+    },
+    {
+      "method": "selected_batch",
+      "precision": 0.9254294596590357,
+      "recall": 0.8422230132956894,
+      "f1": 0.8818679011081811,
+      "iou": 0.788697419546582,
+      "tn": 126916298,
+      "fp": 464026,
+      "fn": 1078785,
+      "tp": 5758619,
+      "mean_ms": 92.1569015863497,
+      "median_ms": 90.34640004392713,
+      "p90_ms": 137.9999598953873
+    }
+  ],
+  "detector_sha256": "f59984c7945f0a0a48f0db7384bc1fda98dc249564b307477fe0bb2a8bed8f59",
+  "selector_sha256": "55032ae19e44ccf27066a4c817ce13e6f5b3a01625095a122a32ca2abf2b7ced",
+  "policy_unchanged": true
+}

@@ -1,10 +1,8 @@
-\section{Related Work and Positioning}
+\section{Related Work}
 \label{sec:related}
 % Target: 350--450 words; comparison rather than a list of abstracts.
 \subsection{Bitemporal Change Detection}
-\draftpara{11}{[Compare Siamese CNNs, spatial--temporal attention, BIT, and ChangeFormer; explain the baseline choice~\cite{daudt2018siamese,chen2020stanet,chen2022bit,bandara2022changeformer}.]}
+Siamese convolutional encoders were widely used in deep learning for change detection tasks. It extracted features from two data and compared them to predict a change mask \cite{daudt2018siamese}. Afterwards, denser feature interaction and attention mechanism methods were introduced. SNUNet-CD uses Siamese feature extraction, while spatial-temporal attention model differences between two data \cite{chen2020stanet}, \cite{snunet}. Later, transformer-based approach was introduced to represent long-range dependencies. Hierarchical feature extraction and efficient dense predictions were influenced by vision transformers such as Swin Transformer and SegFormer \cite{swin}, \cite{segformer}. Number of tokens are reduced in BIT and used encoding and decoding to combine temporal context with spatial features \cite{chen2022bit}. ChangeFormer is another transformer-based Siamese approach for remote-sensing change detection tasks \cite{changeformer}.
 
 \subsection{Adaptive Inspection and Refinement}
-\draftpara{12}{[Compare patch selection, point refinement, global/local segmentation, and token pruning. Identify the narrower contribution of supervised tile utility and one-batch execution~\cite{uzkent2020patchdrop,kirillov2020pointrend,cheng2020cascadepsp,rao2021dynamicvit}.]}
-
-\draftpara{9}{[Positioning: what the project implements and measures, which components are inherited, and which alternatives remain related work rather than evaluated baselines.]}
+There are research studies completed to reduce inference cost by changing computation to the input data. Dynamic transformer methods such as DynamicViT are used to reduce the processing by using less tokens \cite{rao2021dynamicvit}. \cite{uzkent2020patchdrop} and \cite{kirillov2020pointrend} used selecting zoomed regions and improving predictions by local processing after a global pass. Lightweight change detection methods reduce computation cost of the model instead. These works are related to our objective. We are aiming to define which spatial regions of a bitemporal scene needs to go through native-resolution BIT processing. The change detector is between the full and zoomed images allowing the comparison to focus on region allocation.

@@ -1,4 +1,5 @@
 """Compatibility entry point: build the single main project report."""
+
 from pathlib import Path
 import sys
 

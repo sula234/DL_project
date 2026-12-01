@@ -28,38 +28,35 @@ Each image was divided into 16 subsections of $256\times256$ pixels. The geometr
 \label{tab:data}
 \centering\small
 \begin{tabular}{@{}lrrrr@{}}\toprule
- & \multicolumn{2}{c}{LEVIR-CD} & \multicolumn{2}{c}{Second dataset}\\
+ & \multicolumn{2}{c}{LEVIR-CD} & \multicolumn{2}{c}{WHU-CD}\\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}
 Split & Scenes & Tiles & Scenes & Tiles\\\midrule
-Train & 445 & 7,120 & \val & \val\\
-Validation & 64 & 1,024 & \val & \val\\
-Test & 128 & 2,048 & \val & \val\\
-Total & 637 & 10,192 & \val & \val\\\bottomrule
+Train & 445 & 7,120 & 248 & 3968\\
+Validation & 64 & 1,024 & 32 & 512\\
+Test & 128 & 2,048 & 154 & 2464\\
+Total & 637 & 10,192 & 434 & 6944\\\bottomrule
 \end{tabular}
 \end{table}
 
-\subsubsection{Second Dataset: [Dataset Name]}
-% COLLEAGUE: Replace the bracketed fields with verified dataset information.
-% Add its BibTeX entry and cite it here. Do not reuse LEVIR-CD counts.
-\noindent\textcolor{black!60}{[Describe the second dataset in approximately 80--120 words: name and source/citation; geographic coverage and acquisition dates; number of aligned image pairs; image dimensions and spatial resolution; target change classes; and the meaning of the reference-mask values. State whether this dataset is used for training, fine-tuning, or external testing. Explain any differences from LEVIR-CD.]}
-
-\medskip
-\noindent\textcolor{black!60}{[Specify train/validation/test counts, how scene-level separation is maintained, tiling or resizing, normalization, mask conversion, and paired augmentations. State which detector and selector checkpoints are used and whether thresholds are recalibrated on this dataset's validation split.]}
+\subsubsection{WHU-CD}
+Our work uses WHU-CD building change detection dataset besides LEVIR-CD dataset \cite{yang2026fdtnet}. The dataset contains images taken between 2012 and 2016 after earthquake in New Zealand. It contains binary reference masks giving information on changed and unchanged pixels across these years. It is already divided into 248 training, 32 validation and 154 test scenes. We have kept this separation to prevent data leakage between the splits. 4.59\% of the training data has changed pixels, while 3.69\% of the test data has pixel changes. The same detector and region-selection architecture is applied on training and evaluation processes. The validation set is reserved for model selection and calibration purposes and test split was used on final evaluations. Figure ~\ref{fig:data_second} shows the WHU-CD example.
 
 \begin{figure}[ht]
 \centering
-% COLLEAGUE: Replace each figpanel with includegraphics using the same
-% example from the second dataset. Ground truth must come from its labels.
-% A model prediction may be inserted only after inference has been run.
+\begingroup
+\newcommand{\whupanel}[2]{%
+  \IfFileExists{figures/#1}{\includegraphics[width=.47\columnwidth]{figures/#1}}%
+    {\figpanel{.47\columnwidth}{30mm}{#2}}}
 \begin{tabular}{@{}cc@{}}
-\figpanel{.47\columnwidth}{30mm}{Before image} &
-\figpanel{.47\columnwidth}{30mm}{After image}\\
+\whupanel{image_before.png}{Before image} &
+\whupanel{image_after.png}{After image}\\
 \small (a) Before & \small (b) After\\[3pt]
-\figpanel{.47\columnwidth}{30mm}{Ground-truth mask\\Reference answer} &
-\figpanel{.47\columnwidth}{30mm}{Predicted mask\\After evaluation}\\
+\whupanel{label_before.png}{Ground-truth mask} &
+\whupanel{label_after.png}{Predicted mask}\\
 \small (c) Ground truth & \small (d) Prediction
 \end{tabular}
-\caption{Second dataset: [insert dataset name, scene identifier, and original image dimensions]. [Explain mask classes and colors; state the checkpoint and thresholds used for the prediction.] Panels reserve space for real images and masks.}
+\endgroup
+\caption{WHU-CD example panels for the paired inputs, ground truth, and model prediction. White denotes building change and black denotes no change in the masks.}
 \label{fig:data_second}
 \end{figure}
 
@@ -115,29 +112,23 @@ Random seed & 42 & 42\\\bottomrule
 \end{figure*}
 
 \subsection{Overview and Utility Selector}
-As shown in Fig.~\ref{fig:pipeline}, complete images are resized bicubically to $256\times256$ and processed by the frozen detector to obtain overview probability $P_o$. Candidates form a fixed $4\times4$ grid in the original scene. A native crop and an overview have equal tensor dimensions, but cover one sixteenth and the entirety of the scene, respectively. The selector chooses grid cells rather than arbitrary boxes.
+The purpose of integrating a utility selector into the proposed method is to identify which regions benefit from native-resolution processing. As shown in Fig.~\ref{fig:pipeline}, frozen BIT first produces an overview probability map $P_o$ from the image pair resized bicubically to $256\times256$. The candidate space consists of sixteen native $256\times256$ tiles arranged in a fixed $4\times4$ grid.
 
-The selector contains 48,130 parameters. Four stride-two $3\times3$ convolution blocks use 16, 32, 48, and 64 channels, each followed by four-group GroupNorm~\cite{wu2018groupnorm} and GELU. Adaptive average pooling produces a $4\times4$ grid; a two-channel $1\times1$ head predicts a usefulness logit $z_i$ and auxiliary standardized gain per tile. Its ten input channels comprise the two RGB images (six channels), overview probability, overview entropy, current probability, and visit map (one channel each). Entropy is $-p\log p-(1-p)\log(1-p)$, with probabilities clamped for numerical stability.
-
-During training, random subsets of zero to fifteen tiles are marked visited. Their current-state regions contain cached fine probabilities averaged down by a factor of four; unvisited regions retain overview probabilities. Feedback consists of detector predictions. At one-pass inference, the current map equals $P_o$ and the visit map is zero. Fine feedback is unavailable before selection.
+The learning model is lightweight, with 48,130 parameters. It uses four convolution blocks with GroupNorm~\cite{wu2018groupnorm} and GELU, followed by pooling and a head that predicts a usefulness logit $z_i$ and standardized gain per tile. The inputs are the two RGB images, overview probability, overview entropy, current probability, and visit map. During training, downsampled fine predictions are inserted into the current map for randomly visited tiles. During inference, the current map is initialized to $P_o$ and all tiles are unvisited.
 
 \subsection{Utility Supervision}
-Supervision measures whether replacing a coarse tile with a fine prediction improves a confusion-count proxy. Let $\Delta TP_i$ and $\Delta FP_i$ denote fine minus coarse true-positive and false-positive counts against the training mask, using a pixel threshold of 0.5. Define
+For each tile $i$, the gain from replacing the coarse prediction with the fine prediction is approximated as follows:
 \begin{equation}
 g_i=\frac{100}{256^2}\left[(2-r)\Delta TP_i-r\Delta FP_i\right],
 \label{eq:utility}
 \end{equation}
-where $r=0.0807063$ is aggregate training overview F1. The usefulness label is $u_i=\mathbb{1}[g_i>0.01]$. This rewards recovered positives and penalizes additional false positives. It is a linearized utility proxy, rather than an exact finite change in global F1. Ground truth constructs supervision and is unnecessary at inference.
-
-The loss combines usefulness binary cross-entropy with $0.2$ times smooth-L1 loss for gain standardized by its training mean and standard deviation. Both terms include only unvisited tiles. Inputs, targets, and availability masks receive matching right-angle rotations and horizontal flips. Gradients are clipped to norm 1. Initialization uses an earlier eight-channel gain router trained for 80 epochs, with epoch 53 selected by mean validation F1 at budgets 2, 4, and 8. The final ten-channel selector then trains for 80 epochs; minimum validation usefulness BCE over replay states with 0, 4, 8, and 12 visited tiles selects epoch 61.
+where $r=0.0807063$ is aggregate training overview F1, and $\Delta TP_i$ and $\Delta FP_i$ are the changes in true and false positives at a pixel threshold of 0.5. A tile receives a positive usefulness label when $g_i>0.01$. For unvisited tiles, the loss combines binary cross-entropy for this label with smooth-L1 loss for standardized gain, weighted by 0.2. The selector is initialized from the earlier gain model, and the checkpoint is selected by validation binary cross-entropy.
 
 \subsection{Batched Inspection and Calibration}
-Temperature scaling~\cite{guo2017calibration} minimizes usefulness BCE on validation scenes in the initial unvisited state, without selector retraining. The selection rule is
+The temperature $T$ is fitted on validation scenes with all tiles unvisited~\cite{guo2017calibration}. Tile selection follows a threshold policy:
 \begin{equation}
 p_i=\sigma(z_i/T),\qquad
 \mathcal{S}=\{i\in\{1,\ldots,16\}:p_i\geq\tau\}.
 \label{eq:selection}
 \end{equation}
-Validation chooses the threshold minimizing mean inspected tiles while keeping aggregate change F1 within 0.005 of the all-tile baseline, breaking ties by higher F1. The frozen policy uses $T=0.909988$ and $\tau=0.25$.
-
-All $K=|\mathcal{S}|$ selected crop pairs are processed in one GPU batch; $K=0$ skips fine processing. The overview probability is bilinearly enlarged to $1024\times1024$, and selected regions receive fine probabilities. Binarization at $p>0.5$ produces the mask; the implementation equivalently thresholds before replacing disjoint regions. The pixel-change threshold differs from usefulness threshold $\tau$. Calibration and policy selection use validation data; the frozen policy is subsequently evaluated on test scenes.
+where $p_i$ is the calibrated probability that tile $i$ is useful, and $\tau$ is the selection threshold. The threshold is chosen to minimize mean tile count while keeping validation F1 within 0.005 of the all-tile baseline. We use $T=0.909988$ and $\tau=0.25$ for testing. The selector runs once per scene. If tiles are selected, BIT processes them in one GPU batch, and the fine predictions replace their regions in the bilinearly upsampled overview. A pixel threshold of 0.5 yields the final $1024\times1024$ mask.

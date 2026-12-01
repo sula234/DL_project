@@ -1,8 +1,12 @@
-\section{Introduction and Motivation}
+\section{Introduction}
 \label{sec:introduction}
 % Target: 350--450 words; three connected paragraphs, no micro-subsections.
-\draftpara{11}{[Motivation: building-change mapping and the need for efficient processing of large image pairs~\cite{chen2020stanet}.]}
+Change detection aims to find the difference between observations of the same space at different times. For building maps, as in our case, the result is a binary mask giving pixels associated with building changes. This information can help urban monitoring, infrastructure growth and post disaster constructions. Deep learning has developed the problem by convolutional Siamese network and attention-based architectures which learn information from 2 images \cite{chen2020stanet},\cite{chen2022bit}.
 
-\draftpara{11}{[Problem: overview detail loss versus native-resolution cost; position selective inspection relative to earlier adaptive zoom~\cite{uzkent2020patchdrop,cheng2020cascadepsp}.]}
+Nevertheless, high-resolution change detection has high computational cost. The computation of whole image at low resolution costs inexpensive, but down-sampling can lose small boundary details. On the contrary, computation of whole image at high resolution spends more resource to save local information, but it performs the computation on both changed and unchanged areas. This motivates our strategy, which gives obtaining complete image pair, then spread additional computation on regions, where it is likely to have changes.
 
-\draftpara{10}{[Research questions and contributions: quality--latency trade-off, learned usefulness, and batched execution. Distinguish this extension from the existing BIT detector.]}
+The work studies learned region selection along with Bitemporal Image Transformer (BIT) \cite{chen2020stanet}. The change detector is not shown as a new architecture. Instead, the method is a CNN that predicts how useful is selected region. The selected regions are evaluated by BIT model in a single batch and its predictions are replaced with their corresponding parts of the coarse mask.
+
+The main research question is: \textit{Across two datasets, can
+learned routing lower inference time while keeping F1 close to full-resolution BIT?}
+Our study has three contributions. Firstly, we implement a learned predictor for allocating high-resolution inference over the fixed grid. Next, we process the selected region to have changes in between images. Finally, it compares quality - latence dependency on LEVIR-CD and WHU-CD datasets.

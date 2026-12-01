@@ -2,8 +2,16 @@ import numpy as np
 import pytest
 import torch
 
-from cd_project.zoom import (to_tiles, from_tiles, confusion_by_tile, selected_counts,
-                             order_regions, matrix_scores, utility, ZoomRouter)
+from cd_project.zoom import (
+    to_tiles,
+    from_tiles,
+    confusion_by_tile,
+    selected_counts,
+    order_regions,
+    matrix_scores,
+    utility,
+    ZoomRouter,
+)
 
 
 def test_tile_geometry_and_replacement():

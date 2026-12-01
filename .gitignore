@@ -3,6 +3,13 @@ __pycache__/
 .pytest_cache/
 *.py[cod]
 /.cache/
+/.ruff_cache/
+*.egg-info/
+/build/
+/dist/
+/artifacts/overleaf_backups/
+/results/local/
+**/.ipynb_checkpoints/
 /.env
 /.env.*
 /data/

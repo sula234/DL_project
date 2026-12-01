@@ -1,4 +1,5 @@
 """Prepare official split archives directly, without retaining extracted originals."""
+
 import argparse
 import csv
 import hashlib
@@ -11,9 +12,11 @@ import numpy as np
 from PIL import Image
 
 EXPECTED = {"train": 445, "val": 64, "test": 128}
-FILE_IDS = {"train": "18GuoCuBn48oZKAlEo-LrNwABrFhVALU-",
-            "val": "1BqSt4ueO7XAyQ_84mUjswUSJt13ZBuzG",
-            "test": "1jj3qJD_grJlgIhUWO09zibRGJe0R4Tn0"}
+FILE_IDS = {
+    "train": "18GuoCuBn48oZKAlEo-LrNwABrFhVALU-",
+    "val": "1BqSt4ueO7XAyQ_84mUjswUSJt13ZBuzG",
+    "test": "1jj3qJD_grJlgIhUWO09zibRGJe0R4Tn0",
+}
 
 
 def prepare(archives, output):
@@ -69,14 +72,24 @@ def prepare(archives, output):
                             crop.save(output / folder / patch, compress_level=1)
                         changed_pixels += foreground
                         patch_names.append(patch)
-                        rows.append({"split": split, "name": patch, "parent": name,
-                                     "row": row * 256, "col": col * 256,
-                                     "changed_pixels": foreground})
+                        rows.append(
+                            {
+                                "split": split,
+                                "name": patch,
+                                "parent": name,
+                                "row": row * 256,
+                                "col": col * 256,
+                                "changed_pixels": foreground,
+                            }
+                        )
                 if index % 50 == 0:
                     print(f"{split}: {index + 1}/{expected} scenes", flush=True)
             (output / "list" / f"{split}.txt").write_text("\n".join(patch_names) + "\n")
-            summary[split] = {"scenes": len(names), "patches": len(patch_names),
-                              "changed_fraction": changed_pixels / (len(patch_names) * 256**2)}
+            summary[split] = {
+                "scenes": len(names),
+                "patches": len(patch_names),
+                "changed_fraction": changed_pixels / (len(patch_names) * 256**2),
+            }
             mask_values[split] = sorted(source_values)
     for a, b in (("train", "val"), ("train", "test"), ("val", "test")):
         assert not parent_sets[a] & parent_sets[b], f"Parent overlap: {a}/{b}"
@@ -84,10 +97,15 @@ def prepare(archives, output):
         writer = csv.DictWriter(f, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
-    report = {"source": "https://justchenhao.github.io/LEVIR/", "file_ids": FILE_IDS,
-              "archive_sha256": hashes, "splits": summary, "mask_encoding": "0/1",
-              "source_mask_values": mask_values,
-              "mask_conversion": "threshold >=128 for 8-bit masks; retain already-binary 0/1"}
+    report = {
+        "source": "https://justchenhao.github.io/LEVIR/",
+        "file_ids": FILE_IDS,
+        "archive_sha256": hashes,
+        "splits": summary,
+        "mask_encoding": "0/1",
+        "source_mask_values": mask_values,
+        "mask_conversion": "threshold >=128 for 8-bit masks; retain already-binary 0/1",
+    }
     (output / "preparation.json").write_text(json.dumps(report, indent=2))
     print(json.dumps(report, indent=2), flush=True)
 

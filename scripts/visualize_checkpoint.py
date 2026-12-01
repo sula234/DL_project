@@ -1,4 +1,5 @@
 """Export A/B/label/prediction panels for training or validation examples."""
+
 import argparse
 import csv
 from pathlib import Path
@@ -31,7 +32,9 @@ def main():
         assert args.split == "train", "Overfit previews must use the training examples"
         half = config["overfit_samples"] // 2
         names = [r["name"] for r in rows if int(r["changed_pixels"]) > 1000][:half]
-        names += [r["name"] for r in rows if int(r["changed_pixels"]) == 0][:config["overfit_samples"] - half]
+        names += [r["name"] for r in rows if int(r["changed_pixels"]) == 0][
+            : config["overfit_samples"] - half
+        ]
     else:
         names = [r["name"] for r in rows if int(r["changed_pixels"]) > 1000][:6]
         names += [r["name"] for r in rows if int(r["changed_pixels"]) == 0][:2]
@@ -41,13 +44,19 @@ def main():
     with torch.inference_mode():
         for index in range(len(dataset)):
             a, b, target, name = dataset[index]
-            prediction = model(a.unsqueeze(0).to(device), b.unsqueeze(0).to(device)).argmax(1)[0].cpu()
-            arrays = [((t * 0.5 + 0.5).permute(1, 2, 0).numpy() * 255).clip(0, 255).astype(np.uint8)
-                      for t in (a, b)]
+            prediction = (
+                model(a.unsqueeze(0).to(device), b.unsqueeze(0).to(device)).argmax(1)[0].cpu()
+            )
+            arrays = [
+                ((t * 0.5 + 0.5).permute(1, 2, 0).numpy() * 255).clip(0, 255).astype(np.uint8)
+                for t in (a, b)
+            ]
             arrays += [(t.numpy() * 255).astype(np.uint8) for t in (target, prediction)]
             for col, array in enumerate(arrays):
                 canvas.paste(Image.fromarray(array).convert("RGB"), (col * 256, index * 280 + 24))
-            draw.text((4, index * 280 + 4), f"{name} | A / B / ground truth / prediction", fill="black")
+            draw.text(
+                (4, index * 280 + 4), f"{name} | A / B / ground truth / prediction", fill="black"
+            )
     output = args.output or args.checkpoint.parent / f"{args.split}_predictions.jpg"
     canvas.save(output)
     print(output)

@@ -1,6 +1,5 @@
 % Overleaf: main document = main.tex; compiler = pdfLaTeX.
-% Empty template. Layout reference: CL_fuzzy/paper/main.tex.
-% Replace each draftpara block with your own prose.
+% Final project report.
 \documentclass[conference]{IEEEtran}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
@@ -31,21 +30,19 @@
 pdfauthor={Sultan Kasenov and Ramazan Duisenbek}}
 
 \begin{document}
+\IEEEoverridecommandlockouts
 \title{Learned Batched Region Selection for\\
-Efficient Building Change Detection}
+Efficient Building Change Detection\thanks{Code repository: \url{https://github.com/sula234/DL_project}.}}
 \author{\IEEEauthorblockN{Sultan Kasenov \quad Ramazan Duisenbek}
 \IEEEauthorblockA{School of Computing and Artificial Intelligence\\
 Nazarbayev University\\
-{[Author email addresses]}}}
+{}}}
 \maketitle
 
 \begin{abstract}
-\draftpara{11}{[Abstract: problem, approach, dataset, principal result,
-and limitation; approximately 150 words.]}
-\end{abstract}
+Change detection based on high-resolution relies on detailed comparison between images at different times. Comparing two images at the original resolution can be expensive in terms of time, even though there are slight changes. This work demonstrates a learned region-selected method that works on only changed areas. The paper uses Bitemporal Image Transformer (BIT) as a change detector, while convolutional network evaluates the effectiveness of taking cells in 4x4 grid. The chosen crops are then processed as one batch in the GPU. We have used two different datasets on the method, LEVIR-CD and WHU-CD. On first, mean inference latency decreases from 106.61 ms to 92.99 ms, while F1 changes from 88.44\% to 88.19\%. On WHU-CD dataset, mean inference latency lowers from 108.12 ms to 51.11 ms, while F1 changes from 89.79\% to 87.88\%. From these results we can see that learned routing reduces inference cost, however F1 decrease depends on different datasets. \end{abstract}
 \begin{IEEEkeywords}
-remote sensing, change detection, adaptive computation, region selection,
-bitemporal image transformer
+remote sensing, change detection, adaptive computation, region selection, Bitemporal Image Transformer
 \end{IEEEkeywords}
 
 \input{sections/01_introduction}
@@ -60,4 +57,5 @@ bitemporal image transformer
 % [Supervisor, course, funding, or computing support.]
 \bibliographystyle{IEEEtran}
 \bibliography{references}
+\input{sections/07_contributions}
 \end{document}

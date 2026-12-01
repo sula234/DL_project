@@ -30,7 +30,7 @@ def test_only_observed_feedback_is_visible():
     state = state_input(base, future_predictions, visited)
     assert torch.all(state[0, 8, 64:128, 128:192] == 1)
     assert torch.all(state[0, 8, :64, :64] == 0.2)
-    assert state[:, 9].sum() == 64*64
+    assert state[:, 9].sum() == 64 * 64
 
 
 def test_two_heads_have_one_value_per_tile():
@@ -43,7 +43,7 @@ def test_two_heads_have_one_value_per_tile():
 def test_threshold_stops_before_a_later_probability_rebound():
     coarse = np.tile(np.array([65536, 0, 0, 0]), (1, 16, 1))
     data = {"coarse": coarse, "fine": coarse.copy()}
-    chances = np.array([[0.9, 0.3] + [0.95]*14])
+    chances = np.array([[0.9, 0.3] + [0.95] * 14])
     result, budgets = evaluate_threshold(data, np.arange(16)[None], chances, 0.5)
     assert budgets.tolist() == [1]
     assert result["mean_zooms"] == 1
@@ -69,7 +69,9 @@ def test_live_stopping_executes_only_selected_tiles():
 
     image = Image.new("RGB", (1024, 1024))
     detector = Detector()
-    prediction, events, reason, _ = live_stopping(detector, Selector(), image, image, 0.5, torch.device("cpu"))
+    prediction, events, reason, _ = live_stopping(
+        detector, Selector(), image, image, 0.5, torch.device("cpu")
+    )
     assert detector.calls == 3  # one overview, exactly two fine inferences
     assert [event["tile"] for event in events] == [0, 1]
     assert reason == "usefulness_below_threshold"

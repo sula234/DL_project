@@ -1,16 +1,16 @@
 """Build the single main project report from frozen experiment artifacts."""
+
 import json
 from pathlib import Path
-import shutil
 import sys
 import zipfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
-import numpy as np
 from PIL import Image, ImageDraw
 import torch
 
@@ -22,30 +22,61 @@ def draw_architecture(path):
     fig, ax = plt.subplots(figsize=(15, 5))
     ax.set(xlim=(0, 16), ylim=(0, 6))
     ax.axis("off")
+
     def box(x, y, text, color="#e9eff9"):
-        ax.add_patch(FancyBboxPatch((x, y), 2.3, 0.95, boxstyle="round,pad=0.08", facecolor=color, edgecolor="#315078"))
-        ax.text(x+1.15, y+0.475, text, ha="center", va="center", fontsize=10)
+        ax.add_patch(
+            FancyBboxPatch(
+                (x, y), 2.3, 0.95, boxstyle="round,pad=0.08", facecolor=color, edgecolor="#315078"
+            )
+        )
+        ax.text(x + 1.15, y + 0.475, text, ha="center", va="center", fontsize=10)
+
     def arrow(start, end):
-        ax.add_patch(FancyArrowPatch(start, end, arrowstyle="-|>", mutation_scale=14, color="#315078", linewidth=1.5))
+        ax.add_patch(
+            FancyArrowPatch(
+                start, end, arrowstyle="-|>", mutation_scale=14, color="#315078", linewidth=1.5
+            )
+        )
+
     top = [0.25, 3.45, 6.65, 9.85, 13.05]
-    for x, label in zip(top, ["Image pair\n1024 x 1024", "Resize whole pair\nto 256 x 256", "Frozen BIT\noverview prediction", "Learned selector\n16 usefulness scores", "Threshold 0.25\nselect K = 0..16"]):
+    for x, label in zip(
+        top,
+        [
+            "Image pair\n1024 x 1024",
+            "Resize whole pair\nto 256 x 256",
+            "Frozen BIT\noverview prediction",
+            "Learned selector\n16 usefulness scores",
+            "Threshold 0.25\nselect K = 0..16",
+        ],
+    ):
         box(x, 4.5, label)
     for a, b in zip(top, top[1:]):
-        arrow((a+2.38, 4.975), (b-0.1, 4.975))
-    for x, label in [(13.05, "Crop selected regions\nfrom original pixels"),
-                     (9.85, "Frozen BIT\none batch of K crops"),
-                     (6.65, "Merge detailed masks\nwith upsampled overview"),
-                     (3.45, "Final change mask\n1024 x 1024")]:
+        arrow((a + 2.38, 4.975), (b - 0.1, 4.975))
+    for x, label in [
+        (13.05, "Crop selected regions\nfrom original pixels"),
+        (9.85, "Frozen BIT\none batch of K crops"),
+        (6.65, "Merge detailed masks\nwith upsampled overview"),
+        (3.45, "Final change mask\n1024 x 1024"),
+    ]:
         box(x, 1.8, label, "#e9f4ea")
     arrow((14.2, 4.4), (14.2, 2.85))
     for a, b in [(13.05, 12.23), (9.85, 9.03), (6.65, 5.83)]:
-        arrow((a-0.1, 2.275), (b, 2.275))
+        arrow((a - 0.1, 2.275), (b, 2.275))
     arrow((7.8, 4.4), (7.8, 2.85))
     ax.text(7.95, 3.55, "coarse\nprobability", fontsize=9)
     ax.plot([1.4, 1.4, 14.2, 14.2], [4.4, 0.65, 0.65, 1.6], color="#888888", linewidth=1.2)
     arrow((14.2, 1.3), (14.2, 1.7))
-    ax.text(7, 0.8, "Native-resolution pixels are retained for selected crops", ha="center", fontsize=10)
-    ax.text(8, 5.8, "One overview + one selector call + at most one fine batch", ha="center", fontsize=13, weight="bold")
+    ax.text(
+        7, 0.8, "Native-resolution pixels are retained for selected crops", ha="center", fontsize=10
+    )
+    ax.text(
+        8,
+        5.8,
+        "One overview + one selector call + at most one fine batch",
+        ha="center",
+        fontsize=13,
+        weight="bold",
+    )
     fig.tight_layout()
     fig.savefig(path, dpi=180)
     plt.close(fig)
@@ -63,28 +94,58 @@ def main():
     full, zoom = methods["full_batch16"], methods["selected_batch"]
     final_full = {key: value for key, value in full.items() if key != "speedup_vs_sequential"}
     final_zoom = {key: value for key, value in zoom.items() if key != "speedup_vs_sequential"}
-    filtered = {"dataset": preparation["splits"], "full_resolution": final_full, "batched_zoom": final_zoom,
-                "mean_zooms": result["mean_zooms"], "minimum_zooms": result["minimum_zooms"],
-                "maximum_zooms": result["maximum_zooms"], "zoom_histogram": result["zoom_histogram"],
-                "threshold": policy["threshold"], "temperature": policy["temperature"],
-                "test_scenes": result["scenes"], "timing_scope": result["timing_scope"]}
+    filtered = {
+        "dataset": preparation["splits"],
+        "full_resolution": final_full,
+        "batched_zoom": final_zoom,
+        "mean_zooms": result["mean_zooms"],
+        "minimum_zooms": result["minimum_zooms"],
+        "maximum_zooms": result["maximum_zooms"],
+        "zoom_histogram": result["zoom_histogram"],
+        "threshold": policy["threshold"],
+        "temperature": policy["temperature"],
+        "test_scenes": result["scenes"],
+        "timing_scope": result["timing_scope"],
+    }
     (assets / "results.json").write_text(json.dumps(filtered, indent=2), encoding="utf-8")
     draw_architecture(assets / "architecture.png")
     fig, axes = plt.subplots(1, 2, figsize=(10, 4))
-    for ax, values, title in [(axes[0], [full["f1"]*100, zoom["f1"]*100], "Test F1 (%)"),
-                              (axes[1], [full["mean_seconds"]*1000, zoom["mean_seconds"]*1000], "Mean scene time (ms)")]:
-        bars = ax.bar(["Full resolution", "Learned batched zoom"], values, color=["#777777", "#3768ae"])
+    for ax, values, title in [
+        (axes[0], [full["f1"] * 100, zoom["f1"] * 100], "Test F1 (%)"),
+        (
+            axes[1],
+            [full["mean_seconds"] * 1000, zoom["mean_seconds"] * 1000],
+            "Mean scene time (ms)",
+        ),
+    ]:
+        bars = ax.bar(
+            ["Full resolution", "Learned batched zoom"], values, color=["#777777", "#3768ae"]
+        )
         ax.set_ylabel(title)
-        ax.set_ylim(0, max(values)*1.15)
+        ax.set_ylim(0, max(values) * 1.15)
         for bar, value in zip(bars, values):
-            ax.text(bar.get_x()+bar.get_width()/2, value+max(values)*0.02, f"{value:.2f}", ha="center")
+            ax.text(
+                bar.get_x() + bar.get_width() / 2,
+                value + max(values) * 0.02,
+                f"{value:.2f}",
+                ha="center",
+            )
     fig.tight_layout()
     fig.savefig(assets / "quality_and_speed.png", dpi=180)
     plt.close(fig)
     fig, ax = plt.subplots(figsize=(9, 3.5))
     ax.bar(range(17), result["zoom_histogram"], color="#3768ae")
-    ax.axvline(result["mean_zooms"], color="#c9463d", linestyle="--", label=f"Mean = {result['mean_zooms']:.2f}")
-    ax.set(xlabel="Selected native-resolution regions per scene", ylabel="Test scenes", xticks=list(range(17)))
+    ax.axvline(
+        result["mean_zooms"],
+        color="#c9463d",
+        linestyle="--",
+        label=f"Mean = {result['mean_zooms']:.2f}",
+    )
+    ax.set(
+        xlabel="Selected native-resolution regions per scene",
+        ylabel="Test scenes",
+        xticks=list(range(17)),
+    )
     ax.legend()
     fig.tight_layout()
     fig.savefig(assets / "zoom_distribution.png", dpi=180)
@@ -95,37 +156,71 @@ def main():
     torch.backends.cudnn.deterministic = True
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     detector, selector, _ = load_batch_models(device)
-    panel = Image.new("RGB", (5*320, 3*358), "white")
+    panel = Image.new("RGB", (5 * 320, 3 * 358), "white")
     draw = ImageDraw.Draw(panel)
     examples = []
     with zipfile.ZipFile("data/archives/test.zip") as archive:
         names = scene_names(archive)[:3]
         for row, name in enumerate(names):
             before, after, target = read_scene(archive, name)
-            prediction, selected, chances = live_batched(detector, selector, before, after,
-                policy["threshold"], device, temperature=policy["temperature"])
+            prediction, selected, chances = live_batched(
+                detector,
+                selector,
+                before,
+                after,
+                policy["threshold"],
+                device,
+                temperature=policy["temperature"],
+            )
             regions = after.copy()
             region_draw = ImageDraw.Draw(regions)
             for tile in selected:
                 i, j = divmod(int(tile), 4)
-                region_draw.rectangle((j*256, i*256, (j+1)*256-1, (i+1)*256-1), outline="yellow", width=6)
-            pictures = [before, after, Image.fromarray(target*255), Image.fromarray(prediction*255), regions]
-            captions = ["Before", "After", "Ground-truth change mask", "Predicted change mask", f"Zoom regions: {len(selected)}/16"]
+                region_draw.rectangle(
+                    (j * 256, i * 256, (j + 1) * 256 - 1, (i + 1) * 256 - 1),
+                    outline="yellow",
+                    width=6,
+                )
+            pictures = [
+                before,
+                after,
+                Image.fromarray(target * 255),
+                Image.fromarray(prediction * 255),
+                regions,
+            ]
+            captions = [
+                "Before",
+                "After",
+                "Ground-truth change mask",
+                "Predicted change mask",
+                f"Zoom regions: {len(selected)}/16",
+            ]
             for col, (picture, caption) in enumerate(zip(pictures, captions)):
-                x, y = col*320, row*358
-                draw.text((x+5, y+4), name + " | " + caption, fill="black")
-                panel.paste(picture.convert("RGB").resize((320, 320), Image.Resampling.NEAREST), (x, y+30))
+                x, y = col * 320, row * 358
+                draw.text((x + 5, y + 4), name + " | " + caption, fill="black")
+                panel.paste(
+                    picture.convert("RGB").resize((320, 320), Image.Resampling.NEAREST), (x, y + 30)
+                )
             examples.append({"name": name, "selected_regions": selected.tolist()})
             if row == 0:
                 before.save(assets / "example_before.png")
                 after.save(assets / "example_after.png")
     panel.save(assets / "test_examples.jpg", quality=94)
-    (assets / "examples.json").write_text(json.dumps({"selection": "first three sorted original test scenes", "examples": examples}, indent=2))
+    (assets / "examples.json").write_text(
+        json.dumps(
+            {"selection": "first three sorted original test scenes", "examples": examples}, indent=2
+        )
+    )
     table = []
-    for key, label in [("precision", "Precision"), ("recall", "Recall"), ("f1", "F1"), ("iou", "IoU")]:
+    for key, label in [
+        ("precision", "Precision"),
+        ("recall", "Recall"),
+        ("f1", "F1"),
+        ("iou", "IoU"),
+    ]:
         table.append(f"| {label} | {full[key]*100:.2f}% | {zoom[key]*100:.2f}% |")
-    drop = (full["f1"]-zoom["f1"])*100
-    latency_reduction = (1-zoom["mean_seconds"]/full["mean_seconds"])*100
+    drop = (full["f1"] - zoom["f1"]) * 100
+    latency_reduction = (1 - zoom["mean_seconds"] / full["mean_seconds"]) * 100
     text = f"""# Обнаружение изменений зданий с обучаемым выбором областей для детальной обработки
 
 ## 1. Цель работы

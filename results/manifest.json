@@ -1,0 +1,47 @@
+{
+  "dataset": "LEVIR-CD",
+  "seed": 42,
+  "checkpoints": [
+    {
+      "path": "artifacts/models/bit_best.pt",
+      "bytes": 63771437,
+      "sha256": "f59984c7945f0a0a48f0db7384bc1fda98dc249564b307477fe0bb2a8bed8f59"
+    },
+    {
+      "path": "artifacts/models/zoom_selector.pt",
+      "bytes": 200312,
+      "sha256": "55032ae19e44ccf27066a4c817ce13e6f5b3a01625095a122a32ca2abf2b7ced"
+    },
+    {
+      "path": "runs/adaptive_zoom/best_router.pt",
+      "bytes": 199032,
+      "sha256": "af449a87477e0cda3c4e4adcad04c9895eabf7906be7ac6e1ee8cbf908baf2a0"
+    },
+    {
+      "path": "runs/zoom_stopping/best_router.pt",
+      "bytes": 200312,
+      "sha256": "55032ae19e44ccf27066a4c817ce13e6f5b3a01625095a122a32ca2abf2b7ced"
+    }
+  ],
+  "sources": {
+    "artifacts/metrics/baseline_test.json": "metrics/baseline_test.json",
+    "runs/zoom_batch_stopping/test_results.json": "metrics/batched_test.json",
+    "runs/zoom_batch_stopping/validation_thresholds.json": "metrics/validation_thresholds.json",
+    "runs/whole_image_timing/results.json": "metrics/whole_image_timing.json",
+    "runs/baseline_seed42/metrics.csv": "logs/detector_training.csv",
+    "runs/baseline_seed42/stdout.log": "logs/detector_training.txt",
+    "runs/baseline_seed42/environment.json": "logs/detector_environment.json",
+    "runs/adaptive_zoom/router_history.csv": "logs/initial_selector_training.csv",
+    "runs/zoom_stopping/training.csv": "logs/selector_training.csv",
+    "reports/main/assets/quality_and_speed.png": "plots/quality_and_speed.png",
+    "reports/main/assets/zoom_distribution.png": "plots/zoom_distribution.png",
+    "reports/main/assets/test_examples.jpg": "plots/test_examples.jpg",
+    "overleaf_ieee_template/figures/results_tile_selection.pdf": "plots/levir_tile_selection.pdf",
+    "overleaf_ieee_template/figures/whu_a_validation_tradeoff.png": "plots/whu_validation_tradeoff.png",
+    "overleaf_ieee_template/figures/whu_b_test_tile_counts.png": "plots/whu_test_tile_counts.png"
+  },
+  "metrics_table_sources": {
+    "quality": "runs/zoom_batch_stopping/test_results.json",
+    "latency": "runs/whole_image_timing/results.json"
+  }
+}

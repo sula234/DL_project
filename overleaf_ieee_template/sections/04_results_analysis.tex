@@ -1,52 +1,62 @@
 \section{Results and Analysis}
 \label{sec:results}
-% Target: 650--850 words; fill only completed experiments.
 \subsection{Evaluation Protocol}
-\draftpara{10}{[Define aggregate pixel metrics, held-out scenes, hardware, precision, warm-up, CUDA synchronization, and the timed processing scope. Keep scored and later timing-only experiments distinct.]}
+% Wording adapted from Applying Reinforcement Learning in Slotted LoRaWAN,
+% Section 4. Experimental terms and measurements refer to this project.
+The proposed work has been evaluated using both segmentation and timing benchmarks on 128 held-out LEVIR-CD scenes. We measure change-class metrics from pixel counts pooled over the test split. For fair comparisons, batched zoom, the all-tile baseline, and the whole-frame reference use the same crop-trained BIT weights. Timing uses mixed precision on an RTX 3060, three warm-up runs per method, rotated method order, and CUDA synchronization. It must be noted that the execution time includes preprocessing, device transfer, inference, and mask assembly. Archive reads, model loading, and scoring are excluded.
+
+\subsection{Accuracy and Execution Time}
+\begin{table}[t]
+\caption{Test accuracy and latency.}
+\label{tab:test_comparison}
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\columnwidth}{@{}Xrrrrr@{}}\toprule
+ & \multicolumn{2}{c}{Quality (\%)} & \multicolumn{3}{c}{Latency (ms)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}
+Method & F1 & IoU & Mean & Median & P90\\\midrule
+\multicolumn{6}{@{}l}{\textbf{LEVIR-CD} (128 test scenes)}\\
+All tiles & 88.44 & 79.28 & 106.61 & 106.23 & 113.05\\
+Batched zoom & 88.19 & 78.87 & 92.99 & 88.13 & 141.91\\
+Whole frame & \val & \val & 136.99 & 135.28 & 148.76\\
+Whole frame (epoch 3) & \val & \val & 135.65 & 133.30 & 147.02\\\midrule
+\multicolumn{6}{@{}l}{\textbf{WHU-CD} (154 test scenes)}\\
+All tiles & 89.79 & 81.47 & 108.12 & 107.71 & 111.03\\
+Batched zoom & 87.88 & 78.38 & 51.11 & 45.35 & 89.87\\\bottomrule
+\end{tabularx}
+\end{table}
+
+% Wording adapted from From Local Learning to Heatmap-Assisted Coordination
+% in Slotted LoRaWAN, Section 5.3.
+Table~\ref{tab:test_comparison} summarizes segmentation quality and execution time. In terms of F1 on LEVIR-CD, the two schemes exhibit only minor differences. The F1 gap is 0.26 percentage points before rounding. Regarding precision and recall, the results show that batched zoom gains 0.06 points in precision and loses 0.52 points in recall.
+
+In terms of execution time, batched zoom reduces mean latency by 12.8\% relative to the all-tile batch and 32.1\% relative to whole-frame inference with the same weights. It is also worth noting that the 90th percentile rises from 113.05 to 141.91\,ms compared with the all-tile batch.
+
+\subsection{Selection Behavior}
+In the second set of experiments, the effect of the inspection budget is assessed by varying the selection threshold. As shown in Fig.~\ref{fig:results}(a), a threshold equal to 0.25 provides 88.54\% validation F1 with 7.47 tiles per scene, within 0.5 percentage points of the all-tile baseline. Figure~\ref{fig:results}(b) depicts the results for the test scenes. The selector chooses 8.16 tiles on average, with zero tiles on 15 scenes and all 16 on 21 scenes.
+
+\subsection{WHU-CD Results}
+WHU-CD results are shown in table ~\ref{tab:test_comparison} The difference on F1 is larger here than on LEVIR-CD. F1 drops from 89.79\% to 87.88\%, which makes 1.91 points, and IoU from 81.47\% to 78.38\%. Precision rises by 1.48 points (91.14\% to 92.62\%) while recall falls by 4.89 points (88.49\% to 83.60\%).
+However, WHU-CD shows better result in terms of time complexity. Mean latency goes from 108.12 to 51.11\,ms, a 52.7\% decrease (about $2.1\times$) and the median from 105.66 ms to 46.35\,ms. The 90th percentile also improves, from 111.03 to 89.87\,ms, which did not happen on LEVIR-CD. On the validation scenes $\tau=0.30$ gave about three tiles per scene at an F1 above the target (Fig.~\ref{fig:results}(c)). On the test scenes the selector uses 2.40 tiles on average, and the distribution is skewed (Fig.~\ref{fig:results}(d)).
 
 \begin{figure*}[t]
 \centering
-\figpanel{.485\textwidth}{40mm}{(a) Quality versus inspection budget\\{[Measured data only]}}\hfill
-\figpanel{.485\textwidth}{40mm}{(b) Latency and tile-selection behavior\\{[Measured data only]}}
-\caption{Accuracy and computation. [Insert measured plots; specify split, checkpoint, threshold policy, latency units, and uncertainty.] Replace a panel with qualitative masks if no threshold sweep is available.}
+\begin{minipage}{.76\textwidth}
+\centering
+\makebox[\linewidth][l]{\small\bfseries LEVIR-CD}\par\vspace{2pt}
+\includegraphics[width=\linewidth]{figures/results_tile_selection.pdf}\par
+\hspace*{.075\linewidth}%
+\makebox[.43\linewidth]{\small (a) Validation trade-off}\hfill
+\makebox[.43\linewidth]{\small (b) Test tile counts}\hspace*{.005\linewidth}\par
+\vspace{5pt}
+\makebox[\linewidth][l]{\small\bfseries WHU-CD}\par\vspace{3pt}
+\hspace*{.075\linewidth}%
+\includegraphics[width=.43\linewidth]{figures/whu_a_validation_tradeoff.png}\hfill
+\includegraphics[width=.43\linewidth]{figures/whu_b_test_tile_counts.png}\hspace*{.005\linewidth}\par\vspace{2pt}
+\hspace*{.075\linewidth}%
+\makebox[.43\linewidth]{\small (c) Validation trade-off}\hfill
+\makebox[.43\linewidth]{\small (d) Test tile counts}\hspace*{.005\linewidth}
+\end{minipage}
+\caption{Tile selection by dataset. The highlighted operating points use $\tau=0.25$ (LEVIR-CD) and $\tau=\ldots$ (WHU-CD). The insets show the full threshold sweep.}
 \label{fig:results}
 \end{figure*}
-
-\begin{table}[t]
-\caption{Change-class test quality. [Fill evaluated entries only.] N/E denotes a measurement that was not performed.}
-\label{tab:quality}
-\centering\small
-\begin{tabular}{lrrrr}\toprule
-Method & P (\%) & R (\%) & F1 (\%) & IoU (\%)\\\midrule
-All tiles & \val & \val & \val & \val\\
-Batched zoom & \val & \val & \val & \val\\
-Whole frame & N/E & N/E & N/E & N/E\\\bottomrule
-\end{tabular}
-\end{table}
-
-\subsection{Accuracy and Error Analysis}
-\draftpara{11}{[Interpret Table~\ref{tab:quality}: precision/recall balance, F1 and IoU differences in percentage points, and the practical meaning of the accuracy loss.]}
-
-\draftpara{9}{[Describe reproducibly selected test examples and failure cases: small changes, boundaries, false positives, and skipped regions. Distinguish the change mask from the inspection overlay.]}
-
-\subsection{Measured Inference Latency}
-\begin{table}[t]
-\caption{Latency per original pair under one timing protocol. Original weights provide the controlled comparison.}
-\label{tab:latency}
-\centering\small
-\begin{tabularx}{\columnwidth}{@{}Xrrr@{}}\toprule
-Method & Mean (ms) & Median & P90\\\midrule
-Whole frame, original weights & \val & \val & \val\\
-All tiles, one batch & \val & \val & \val\\
-Batched zoom & \val & \val & \val\\
-Whole frame, partial training & \val & \val & \val\\\bottomrule
-\end{tabularx}
-\end{table}
-\draftpara{11}{[Interpret Table~\ref{tab:latency}: speed-up with an explicit reference; batch shape, overview/selector overhead, and why tile counts do not directly predict elapsed time.]}
-
-\draftpara{9}{[Compare mean, median, and tail latency. Explain why partial whole-frame training supports timing measurement but does not establish converged whole-frame quality.]}
-
-\subsection{Selection Behavior}
-\draftpara{11}{[Use Fig.~\ref{fig:results} to discuss variable inspection budgets, zero/all-tile cases, and the relation between threshold and measured accuracy--latency trade-off.]}
-
-\draftpara{9}{[Summarize completed controlled comparisons. If heuristic, channel, or sequential/batched ablations were not run, identify the gap in Discussion rather than inventing an ablation table.]}

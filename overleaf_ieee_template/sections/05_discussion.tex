@@ -2,11 +2,16 @@
 \label{sec:discussion}
 % Target: 350--450 words.
 \subsection{Answers to the Research Questions}
-\draftpara{11}{[Answer the research questions using the reported evidence; state when selective inspection helps and what remains uncertain.]}
+The research question of the paper is whether zoomed learning can decrease inference time while keeping F1 score close to full-resolution BIT on both of the datasets. After going through the results, we have close F1 score on LEVIR-CD dataset, while WHU-CD shows higher difference in F1 score. However, in terms of latency, LEVIR-CD falls by 12.8\% for 0.26 F1 loss and 52.7\% for 1.91 for WHU-CD dataset respectively. Whether the trade on second dataset is acceptable depends on what masks are used for.
 
-\draftpara{10}{[Relate findings to prior adaptive zoom and refinement; distinguish project-level contribution from inherited ideas~\cite{uzkent2020patchdrop,kirillov2020pointrend,cheng2020cascadepsp}.]}
+There is a high difference on speed. The time spent on pass for all tiles on both datasets is around 6.7 ms per tile. Assuming the linear model, the time left after zoom pipeline is executed is an expense of constant 35-39 ms for the pass, selector, cropping and stitching. So, it takes 5-6 tile passes. LEVIR-CD took an average of 8.16 tiles. In case of WHU-CD with 2.4 tiles selected on average, secures a high efficiency on time inference. The pixel changes are different on both datasets, 4.59\% and 3.69\% on datasets respectively. It explains less number of tiles for WHU-CD dataset.
+
+However, WHU-CD has high loss. The $\tau$ threshold value was selected such that the validation F1 score does not drop by more than 0.5 points from the all-tiles but it did. Nevertheless, the loss on the test set is almost four times larger. There are several potential reasons for that. First, the validation set consists of 32 scenes that were extracted from the training set and therefore the selected $\tau$ value is noisy. Second, the test scenes come from a different region in the city and the selector might encounter a slightly different distribution. Lastly, pixel change in WHU-CD dataset is lower (3.69\% of test pixels) and any missed building-containing tiles reduce recall.
+
+\subsection{Relation to Prior Work}
+Learning where to zoom comes from \cite{uzkent2020patchdrop} and the refinement of a coarse mask on selected regions is the core of \cite{cheng2020cascadepsp} and  \cite{kirillov2020pointrend}. We have combined these two ideas. We have added the target selector and fine outputs. The selected tiles are processed in one batch and the resulst are measured on two difference change detection datasets.
+DynamicViT \cite{rao2021dynamicvit} removes tokens and it results in lightweight change detection network decreasing the model for every pair. But, we have not touched BIT and decided it at the image regions level.
+
 
 \subsection{Limitations and Future Work}
-\draftpara{11}{[Discuss single-dataset/single-seed evidence, fixed boundaries, detail loss, state-channel mismatch, hardware dependence, prior benchmark exposure, and missing whole-frame quality evaluation.]}
-
-\draftpara{9}{[Propose testable next experiments: matched-budget heuristics, multiple seeds, external data, or initial-state selector training. Separate proposed work from implemented features.]}
+Results come from one training run per dataset with no confidence intervals. So differences of a few tenths of a point are not significant and the gap between 0.26 and 1.91 points should be read with that in mind. The 4$\times$4 grid is fixed and the selector sees only the 256$\times$256 overview. A small change that vanishes at that scale can never be selected and a skipped tile loses boundary detail. The selector was trained on visit-map and current-map channels over random visited tiles, but at test time it runs once in the initial state. The WHU-CD selector omits these channels entirely. The two pipelines also differ in selector inputs, optimizer and augmentation. The comparison across datasets is not a controlled. Timing comes from a single RTX 3060 and will change on other hardware. Finally, the whole-frame reference has only a latency (136.99,ms) and no quality score.

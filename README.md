@@ -4,7 +4,7 @@ Sultan Kasenov and Ramazan Duisenbek, Nazarbayev University.
 
 BIT detects building changes between aligned aerial images. A learned selector scores a 4x4 grid from a coarse overview, then processes selected 256x256 regions together in one batch. This repository includes the final LEVIR-CD weights, policies, experiment records and [six-page report](overleaf_ieee_template/main.pdf).
 
-Repository: <https://github.com/sula234/DL_project>. Release version: `v1.0` (package `1.0.0`). After publication, submit the [v1.0 release link](https://github.com/sula234/DL_project/releases/tag/v1.0). Run commands from the repository root.
+Repository: <https://github.com/sula234/DL_project>. Release version: `v1.0` (package `1.0.0`). Tagged source and report: [v1.0 release](https://github.com/sula234/DL_project/releases/tag/v1.0). Run commands from the repository root.
 
 ## Setup
 
@@ -43,7 +43,7 @@ The downloader uses the authors' official Drive IDs. Archives go to `data/archiv
 
 Two sample images are included in `reports/main/assets/example_before.png` and `example_after.png` for prediction without the dataset. Inputs must be aligned 1024x1024 RGB images; ground truth is not required for prediction. Dataset and upstream code usage terms remain those of their authors.
 
-WHU-CD plots and reported results are included in the paper. Ramazan will supply its code, checkpoints and raw logs separately. The executable training/evaluation workflow below currently covers LEVIR-CD.
+The WHU-CD Colab workflow contributed by Ramazan is in [notebooks/whu_cd_zoom_colab.ipynb](notebooks/whu_cd_zoom_colab.ipynb). Its plots and reported results are included in the paper; final WHU-CD checkpoints and raw logs are still to be added. The command-line training/evaluation workflow below covers LEVIR-CD.
 
 ## Train in one command
 
